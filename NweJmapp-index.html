@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMBMaster Pro – Score 250+ to 300+ with Confidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00c853;
+    --green-dark: #009624;
+    --red: #ff1744;
+    --gold: #ffd600;
+    --navy: #0a0f2e;
+    --navy2: #111740;
+    --card: #161b44;
+    --card2: #1e2455;
+    --text: #e8eaf6;
+    --muted: #9fa8da;
+    --border: rgba(159,168,218,0.15);
+    --accent: #536dfe;
+    --accent2: #7c4dff;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── BG MESH ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 10% 20%, rgba(83,109,254,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 90% 80%, rgba(124,77,255,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 50% 50%, rgba(0,200,83,0.05) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; position: relative; z-index: 1; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ─── LANDING ─── */
+  html, body { height: 100%; }
+  #landing {
+    align-items: stretch; justify-content: stretch; text-align: center;
+    padding: 0; height: 100vh; overflow: hidden;
+  }
+  .landing-inner {
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    height: 100vh; width: 100%; padding: 28px 24px 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* TOP NAV */
+  .land-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+  }
+  .logo-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    padding: 7px 18px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 0 24px rgba(83,109,254,0.4);
+    animation: pulse-badge 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse-badge { 0%,100%{box-shadow:0 0 24px rgba(83,109,254,0.4)} 50%{box-shadow:0 0 44px rgba(83,109,254,0.7)} }
+  .logo-badge span { font-size: 16px; }
+  .nav-tag {
+    font-size: 12px; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); border-radius: 100px; padding: 6px 16px;
+  }
+
+  /* HERO */
+  .hero-block { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0 20px; }
+
+  h1.hero-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(32px, 5.5vw, 68px);
+    line-height: 1.06; margin-bottom: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #c5cae9 40%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 0.6s ease both;
+  }
+  h1.hero-title em { font-style: normal; -webkit-text-fill-color: var(--green); }
+
+  .hero-sub {
+    font-size: clamp(13px, 1.6vw, 16px); color: var(--muted);
+    max-width: 560px; margin: 0 auto 20px; line-height: 1.65;
+    font-weight: 300; animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 20px; animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .stat-pill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 20px; text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-pill:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--gold); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 16px; padding: 15px 42px; border-radius: 100px;
+    border: none; cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 32px rgba(0,200,83,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px; margin-bottom: 0;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 44px rgba(0,200,83,0.6); }
+  .cta-btn:active { transform: translateY(0); }
+
+  /* FEATURE CARDS */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; width: 100%;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .feature-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 16px; text-align: left;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); border-color: rgba(83,109,254,0.5); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .feature-icon { font-size: 24px; margin-bottom: 8px; }
+  .feature-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+  .feature-desc { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  /* RESPONSIVE */
+  @media(max-width: 700px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .landing-inner { padding: 20px 16px 16px; }
+    h1.hero-title { font-size: clamp(26px, 8vw, 40px); }
+    .stats-row { gap: 8px; }
+    .stat-pill { padding: 8px 14px; }
+    .stat-num { font-size: 16px; }
+  }
+  @media(max-width: 420px) {
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .feature-card { padding: 12px; }
+    .feature-icon { font-size: 18px; margin-bottom: 5px; }
+  }
+
+  /* ─── SETUP ─── */
+  #setup { align-items: center; justify-content: center; padding: 40px 20px; }
+  .setup-container {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 48px 40px; max-width: 720px; width: 100%;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+  }
+  .setup-title {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 28px;
+    margin-bottom: 8px; text-align: center;
+  }
+  .setup-sub { text-align: center; color: var(--muted); margin-bottom: 40px; font-size: 14px; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 2px; color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .subject-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px; margin-bottom: 32px;
+  }
+  .subj-btn {
+    background: var(--card2); border: 2px solid var(--border);
+    border-radius: 10px; padding: 12px 10px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    color: var(--text); text-align: center; transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .subj-btn .s-icon { font-size: 22px; }
+  .subj-btn:hover { border-color: var(--accent); background: rgba(83,109,254,0.1); }
+  .subj-btn.selected { border-color: var(--green); background: rgba(0,200,83,0.1); color: var(--green); }
+  .subj-btn.locked { opacity: 0.4; cursor: not-allowed; }
+  .subj-note { font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+
+  .year-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .year-btn {
+    background: var(--card2); border: 2px solid var(--border);
+    border-radius: 8px; padding: 10px 20px; cursor: pointer;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+    color: var(--muted); transition: all 0.2s;
+  }
+  .year-btn:hover { border-color: var(--accent); color: var(--text); }
+  .year-btn.selected { border-color: var(--gold); background: rgba(255,214,0,0.1); color: var(--gold); }
+
+  .mode-row { display: flex; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+  .mode-card {
+    flex: 1; min-width: 140px; background: var(--card2);
+    border: 2px solid var(--border); border-radius: 12px;
+    padding: 18px 14px; cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .mode-card:hover { border-color: var(--accent); }
+  .mode-card.selected { border-color: var(--accent2); background: rgba(124,77,255,0.1); }
+  .mode-card .m-icon { font-size: 26px; margin-bottom: 8px; }
+  .mode-card .m-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+  .mode-card .m-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .start-exam-btn {
+    width: 100%; padding: 18px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(83,109,254,0.4);
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .start-exam-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(83,109,254,0.6); }
+  .start-exam-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* ─── EXAM ─── */
+  #exam { padding: 0; }
+  .exam-header {
+    background: var(--navy2); border-bottom: 1px solid var(--border);
+    padding: 14px 24px; display: flex; align-items: center; gap: 16px;
+    position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
+  }
+  .exam-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--green); }
+  .exam-info { display: flex; gap: 20px; flex-wrap: wrap; flex: 1; }
+  .exam-meta { font-size: 12px; color: var(--muted); }
+  .exam-meta strong { color: var(--text); font-size: 13px; }
+
+  .timer-box {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card); border-radius: 8px; padding: 8px 16px;
+    border: 1px solid var(--border); margin-left: auto;
+  }
+  .timer-icon { font-size: 16px; }
+  .timer-display {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+    color: var(--gold); letter-spacing: 2px;
+  }
+  .timer-display.warning { color: var(--red); animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .exam-body { display: flex; flex: 1; }
+
+  /* Left nav panel */
+  .nav-panel {
+    width: 260px; min-width: 260px; background: var(--navy2);
+    border-right: 1px solid var(--border); padding: 20px 16px;
+    overflow-y: auto; max-height: calc(100vh - 65px); position: sticky; top: 65px;
+  }
+  .nav-subject-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 2px; color: var(--accent);
+    margin-bottom: 10px; margin-top: 16px;
+  }
+  .nav-subject-title:first-child { margin-top: 0; }
+  .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; }
+  .q-num {
+    aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card2); font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.15s; color: var(--muted);
+  }
+  .q-num:hover { border-color: var(--accent); color: var(--text); }
+  .q-num.answered { background: rgba(0,200,83,0.15); border-color: var(--green); color: var(--green); }
+  .q-num.current { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .q-num.wrong { background: rgba(255,23,68,0.15); border-color: var(--red); color: var(--red); }
+
+  /* Main question area */
+  .question-area {
+    flex: 1; padding: 32px 40px; overflow-y: auto;
+    max-height: calc(100vh - 65px);
+  }
+
+  .subject-tab-row { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .s-tab {
+    padding: 8px 18px; border-radius: 100px; font-size: 13px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    border: 1px solid var(--border); background: var(--card2);
+    cursor: pointer; transition: all 0.2s; color: var(--muted);
+  }
+  .s-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .s-tab .count { font-size: 10px; opacity: 0.8; }
+
+  .q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  .q-number-label { font-family: 'Syne', sans-serif; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .q-year-badge {
+    background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.3);
+    color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 10px;
+    border-radius: 100px; font-family: 'Syne', sans-serif;
+  }
+  .q-text {
+    font-size: 17px; line-height: 1.7; margin-bottom: 28px;
+    font-weight: 400; color: var(--text);
+  }
+  .q-text strong { color: var(--gold); }
+
+  .options-list { display: flex; flex-direction: column; gap: 12px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 12px; padding: 16px 20px; cursor: pointer;
+    transition: all 0.2s; text-align: left;
+    font-size: 15px; color: var(--text);
+    animation: fadeIn 0.3s ease both;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+  .option-btn:nth-child(2){animation-delay:0.05s}
+  .option-btn:nth-child(3){animation-delay:0.10s}
+  .option-btn:nth-child(4){animation-delay:0.15s}
+  .option-btn:hover:not(.disabled) { border-color: var(--accent); background: rgba(83,109,254,0.08); }
+  .option-letter {
+    min-width: 34px; height: 34px; border-radius: 8px;
+    background: var(--card2); display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: var(--accent);
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .option-btn.correct { border-color: var(--green); background: rgba(0,200,83,0.1); }
+  .option-btn.correct .option-letter { background: var(--green); color: #fff; }
+  .option-btn.wrong-pick { border-color: var(--red); background: rgba(255,23,68,0.08); }
+  .option-btn.wrong-pick .option-letter { background: var(--red); color: #fff; }
+  .option-btn.disabled { cursor: not-allowed; }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 24px; border-radius: 14px; padding: 20px 24px;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+  .feedback-box.correct-fb { background: rgba(0,200,83,0.08); border: 1px solid rgba(0,200,83,0.3); }
+  .feedback-box.wrong-fb { background: rgba(255,23,68,0.06); border: 1px solid rgba(255,23,68,0.25); }
+  .fb-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+  .fb-title.c { color: var(--green); }
+  .fb-title.w { color: var(--red); }
+  .fb-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .show-workings-btn {
+    margin-top: 14px; background: none; border: 1px solid var(--accent);
+    color: var(--accent); padding: 8px 18px; border-radius: 8px;
+    cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .show-workings-btn:hover { background: rgba(83,109,254,0.1); }
+  .workings-box {
+    margin-top: 16px; background: var(--navy2); border-radius: 10px;
+    padding: 18px; display: none;
+  }
+  .workings-box.visible { display: block; animation: fadeIn 0.3s ease; }
+  .workings-box h4 { font-family: 'Syne', sans-serif; font-size: 13px; color: var(--gold); margin-bottom: 10px; }
+  .workings-box p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .workings-box .step { margin-bottom: 8px; padding-left: 16px; border-left: 2px solid var(--accent); }
+
+  .q-nav-row {
+    display: flex; gap: 12px; margin-top: 32px; justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1; min-width: 120px; max-width: 180px; padding: 12px 20px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 14px; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .nav-btn:hover { border-color: var(--accent); background: rgba(83,109,254,0.1); }
+  .nav-btn.submit-btn { background: var(--green); border-color: var(--green); color: #fff; }
+  .nav-btn.submit-btn:hover { background: var(--green-dark); box-shadow: 0 4px 20px rgba(0,200,83,0.4); }
+
+  /* ─── RESULTS ─── */
+  #results {
+    align-items: center; justify-content: flex-start;
+    padding: 40px 20px; min-height: 100vh;
+  }
+  .results-wrap { max-width: 900px; width: 100%; }
+  .results-header {
+    text-align: center; margin-bottom: 48px;
+  }
+  .score-circle {
+    width: 180px; height: 180px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .score-circle-inner {
+    width: 180px; height: 180px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--card); border: 4px solid;
+    box-shadow: 0 0 40px rgba(0,200,83,0.3);
+  }
+  .score-circle-inner.excellent { border-color: var(--green); box-shadow: 0 0 60px rgba(0,200,83,0.5); }
+  .score-circle-inner.good { border-color: var(--gold); box-shadow: 0 0 60px rgba(255,214,0,0.3); }
+  .score-circle-inner.poor { border-color: var(--red); }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; }
+  .score-max { font-size: 14px; color: var(--muted); }
+  .score-label { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-top: 8px; }
+
+  .result-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px; margin-bottom: 40px;
+  }
+  .r-stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; text-align: center;
+  }
+  .r-stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; }
+  .r-stat-num.g { color: var(--green); }
+  .r-stat-num.r { color: var(--red); }
+  .r-stat-num.b { color: var(--accent); }
+  .r-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .review-section h3 {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+    margin-bottom: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+  }
+  .review-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 14px;
+    animation: fadeIn 0.3s ease both;
+  }
+  .review-item.r-wrong { border-left: 4px solid var(--red); }
+  .review-item.r-correct { border-left: 4px solid var(--green); }
+  .ri-q { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .ri-text { font-size: 15px; margin-bottom: 12px; }
+  .ri-answer { font-size: 13px; padding: 8px 14px; border-radius: 8px; display: inline-block; }
+  .ri-answer.correct-ans { background: rgba(0,200,83,0.1); color: var(--green); }
+  .ri-answer.wrong-ans { background: rgba(255,23,68,0.1); color: var(--red); }
+  .ri-correct { margin-top: 6px; font-size: 13px; color: var(--green); }
+
+  .result-actions { display: flex; gap: 14px; margin: 40px 0; flex-wrap: wrap; }
+  .ra-btn {
+    flex: 1; min-width: 140px; padding: 16px 24px; border-radius: 12px;
+    border: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .ra-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 24px rgba(83,109,254,0.4); }
+  .ra-btn.secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+  .ra-btn:hover { transform: translateY(-2px); }
+
+  /* Responsive */
+  @media(max-width: 768px) {
+    .nav-panel { display: none; }
+    .question-area { padding: 20px 16px; }
+    .setup-container { padding: 28px 20px; }
+    .exam-header { padding: 10px 16px; }
+    .timer-display { font-size: 16px; }
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: var(--navy2); }
+  .progress-bar { height: 4px; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width 0.5s; }
+
+  /* Notification toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 20px; font-size: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 300px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: var(--green); }
+  .toast.error { border-color: var(--red); }
+
+  /* Loading overlay */
+  .loading-overlay {
+    position: fixed; inset: 0; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9998; transition: opacity 0.5s;
+  }
+  .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+  .loader {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 3px solid var(--border);
+    border-top-color: var(--green);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  select {
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 14px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    appearance: none; cursor: pointer;
+  }
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  .back-btn {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 13px; display: flex; align-items: center; gap: 6px;
+    font-family: 'DM Sans', sans-serif; transition: color 0.2s; padding: 0;
+    margin-bottom: 20px;
+  }
+  .back-btn:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════════ LANDING -->
+<section class="screen active" id="landing">
+  <div class="landing-inner">
+
+    <!-- TOP NAV -->
+    <div class="land-nav">
+      <div class="logo-badge"><span>🏆</span> JAMB MASTER PRO</div>
+      <div class="nav-tag">⭐ Premium CBT Platform</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-block">
+      <h1 class="hero-title">Score <em>250+</em> to <em>300+</em><br>in JAMB UTME</h1>
+      <p class="hero-sub">
+        Timed JAMB CBT practice for Nigerian students — a JAMB-style CBT experience, 460 practice questions, instant explanations and step-by-step workings that actually teach you.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-num">460</div>
+          <div class="stat-label">Practice Questions</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">180</div>
+          <div class="stat-label">Questions per Exam</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">11</div>
+          <div class="stat-label">Subjects</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">2 hrs</div>
+          <div class="stat-label">Timed Exam</div>
+        </div>
+      </div>
+
+      <button class="cta-btn" onclick="goSetup()">🚀 Start Practicing Now</button>
+    </div>
+
+    <!-- FEATURE CARDS — bottom strip -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <div class="feature-title">Real JAMB CBT Timer</div>
+        <div class="feature-desc">2-hour countdown — train under the exact same pressure as the real exam.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <div class="feature-title">Instant Explanations</div>
+        <div class="feature-desc">Wrong answer? We immediately show the correct one with a clear reason.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <div class="feature-title">Step-by-Step Workings</div>
+        <div class="feature-desc">Tap "Show Workings" and the solution breaks down like a teacher beside you.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Smart Subject Combos</div>
+        <div class="feature-desc">Science, Arts, Commercial, Social Science — one tap to set your combination.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ SETUP -->
+<section class="screen" id="setup">
+  <div style="display:flex;flex-direction:column;align-items:center;padding:40px 20px;min-height:100vh;justify-content:center;">
+    <div class="setup-container">
+      <button class="back-btn" onclick="goLanding()">← Back to Home</button>
+      <div class="setup-title">📋 Set Up Your Exam</div>
+      <div class="setup-sub">Choose your subjects and mode — 180 questions in total.</div>
+
+      <!-- Quick Combinations -->
+      <div class="section-label">⚡ Quick Subject Combinations</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:20px;">
+        <button class="subj-btn" onclick="selectCombo('science')"><span class="s-icon">🔬</span>Science (MEPS)</button>
+        <button class="subj-btn" onclick="selectCombo('arts')"><span class="s-icon">📖</span>Arts (ELLG)</button>
+        <button class="subj-btn" onclick="selectCombo('commercial')"><span class="s-icon">💼</span>Commercial (MAEG)</button>
+        <button class="subj-btn" onclick="selectCombo('social')"><span class="s-icon">🌍</span>Social Science (MEEG)</button>
+      </div>
+
+      <div class="section-label">📘 Individual Subjects (Pick 4)</div>
+      <p class="subj-note">🗝️ Use English Language is <strong>COMPULSORY</strong> — always included. Choose 3 more subjects.<br>📊 English: <strong>60 questions</strong> · Other subjects: <strong>40 questions each</strong> · Total: <strong>180 questions</strong> · Score out of <strong>400</strong></p>
+      <div class="subject-grid" id="subjectGrid">
+        <!-- rendered by JS -->
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-label">🎮 Practice Mode</div>
+      <div class="mode-row" id="modeRow">
+        <div class="mode-card selected" onclick="selectMode('exam',this)">
+          <div class="m-icon">⏱️</div>
+          <div class="m-name">Exam Mode</div>
+          <div class="m-desc">2-hour timer, just like real JAMB</div>
+        </div>
+        <div class="mode-card" onclick="selectMode('practice',this)">
+          <div class="m-icon">📖</div>
+          <div class="m-name">Practice Mode</div>
+          <div class="m-desc">No timer, learn at your pace</div>
+        </div>
+        <div class="mode-card" onclick="selectMode('speed',this)">
+          <div class="m-icon">⚡</div>
+          <div class="m-name">Speed Mode</div>
+          <div class="m-desc">45 minutes — sharpen your speed</div>
+        </div>
+      </div>
+
+      <button class="start-exam-btn" id="startBtn" onclick="startExam()">Start Exam →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ EXAM -->
+<section class="screen" id="exam">
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="exam-header">
+    <div class="exam-logo">🏆 JAMBMaster</div>
+    <div class="exam-info">
+      <div class="exam-meta"><strong id="hSubject">Mathematics</strong><br>JAMB UTME</div>
+      <div class="exam-meta">Candidate<br><strong id="hCandidate">Student</strong></div>
+      <div class="exam-meta">Year<br><strong id="hYear">Mixed</strong></div>
+    </div>
+    <div class="timer-box">
+      <span class="timer-icon">⏰</span>
+      <span class="timer-display" id="timerDisplay">1:59:59</span>
+    </div>
+    <button class="nav-btn" style="padding:10px 12px;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;gap:6px;" onclick="toggleCalc()">🧮 Calculator</button>
+    <button class="nav-btn submit-btn" style="max-width:120px;padding:10px 16px;font-size:13px;" onclick="confirmSubmit()">Submit</button>
+  </div>
+
+  <div class="exam-body">
+    <!-- Question nav panel -->
+    <div class="nav-panel" id="navPanel">
+      <!-- rendered dynamically -->
+    </div>
+
+    <!-- Main area -->
+    <div class="question-area" id="questionArea">
+      <div class="subject-tab-row" id="subjectTabs"></div>
+
+      <div class="q-header">
+        <span class="q-number-label" id="qLabel">Question 1 of 60</span>
+        <span class="q-year-badge" id="qYear">JAMB 2023</span>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div id="feedbackBox"></div>
+
+      <div class="q-nav-row">
+        <button class="nav-btn" onclick="prevQuestion()">← Previous</button>
+        <button class="nav-btn" onclick="flagQuestion()" id="flagBtn">🚩 Flag</button>
+        <button class="nav-btn" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ RESULTS -->
+<section class="screen" id="results">
+  <div class="results-wrap" style="margin:0 auto;padding:40px 20px;">
+    <div class="results-header">
+      <div class="score-circle">
+        <div class="score-circle-inner" id="scoreCircle">
+          <div class="score-num" id="scoreBig">0</div>
+          <div class="score-max">out of 400</div>
+        </div>
+      </div>
+      <div class="score-label" id="scoreLabel">Results</div>
+      <p id="scoreComment" style="color:var(--muted);margin-top:8px;font-size:15px;"></p>
+    </div>
+
+    <div class="result-stats" id="resultStats"></div>
+
+    <div class="result-actions">
+      <button class="ra-btn primary" onclick="goSetup()">🔄 Retake Exam</button>
+      <button class="ra-btn secondary" onclick="goLanding()">🏠 Home</button>
+      <button class="ra-btn secondary" onclick="reviewWrongAnswers()">📝 Review Wrong Answers</button>
+    </div>
+
+    <div class="review-section" id="reviewSection" style="display:none;">
+      <h3>Wrong Answers — Learn From Them</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  DATA — Past Questions Bank
+// ══════════════════════════════════════════════════════
+const SUBJECTS = [
+  { id: 'english',     name: 'English Language',  icon: '📝', compulsory: true  },
+  { id: 'math',        name: 'Mathematics',        icon: '🔢', compulsory: false },
+  { id: 'physics',     name: 'Physics',            icon: '⚛️', compulsory: false },
+  { id: 'chemistry',   name: 'Chemistry',          icon: '🧪', compulsory: false },
+  { id: 'biology',     name: 'Biology',            icon: '🦠', compulsory: false },
+  { id: 'literature',  name: 'Literature in Eng',  icon: '📚', compulsory: false },
+  { id: 'government',  name: 'Government',         icon: '🏛️', compulsory: false },
+  { id: 'economics',   name: 'Economics',          icon: '📈', compulsory: false },
+  { id: 'account',     name: 'Accounting',         icon: '💰', compulsory: false },
+  { id: 'geography',   name: 'Geography',          icon: '🌍', compulsory: false },
+
+  { id: 'commerce',    name: 'Commerce',           icon: '🛒', compulsory: false },
+];
+
+const COMBOS = {
+  science:    ['english','math','physics','chemistry'],
+  arts:       ['english','literature','government','geography'],
+  commercial: ['english','math','account','economics'],
+  social:     ['english','math','economics','geography'],
+};
+
+// Question bank — 400 questions across subjects/years
+const QB = {
+  english: [
+    { year:'Practice', q:"Choose the word nearest in meaning to 'abundant'.", opts:["scarce", "plentiful", "small", "costly"], ans:1, exp:"'plentiful' is the correct answer.", working:["'plentiful' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'brief'.", opts:["short", "long", "dull", "clear"], ans:0, exp:"'short' is the correct answer.", working:["'short' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'courteous'.", opts:["rude", "polite", "brave", "quick"], ans:1, exp:"'polite' is the correct answer.", working:["'polite' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'reluctant'.", opts:["eager", "unwilling", "careless", "proud"], ans:1, exp:"'unwilling' is the correct answer.", working:["'unwilling' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'obsolete'.", opts:["modern", "outdated", "useful", "rare"], ans:1, exp:"'outdated' is the correct answer.", working:["'outdated' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'timid'.", opts:["bold", "shy", "angry", "wise"], ans:1, exp:"'shy' is the correct answer.", working:["'shy' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'vacant'.", opts:["empty", "crowded", "noisy", "dirty"], ans:0, exp:"'empty' is the correct answer.", working:["'empty' is the correct answer."] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'commence'.", opts:["finish", "begin", "delay", "repeat"], ans:1, exp:"'begin' is the correct answer.", working:["'begin' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'victory'.", opts:["triumph", "defeat", "success", "prize"], ans:1, exp:"'defeat' is the correct answer.", working:["'defeat' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'voluntary'.", opts:["willing", "compulsory", "free", "optional"], ans:1, exp:"'compulsory' is the correct answer.", working:["'compulsory' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'transparent'.", opts:["clear", "opaque", "thin", "bright"], ans:1, exp:"'opaque' is the correct answer.", working:["'opaque' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'praise'.", opts:["commend", "criticise", "admire", "applaud"], ans:1, exp:"'criticise' is the correct answer.", working:["'criticise' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'arrival'.", opts:["entry", "departure", "return", "visit"], ans:1, exp:"'departure' is the correct answer.", working:["'departure' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'artificial'.", opts:["synthetic", "natural", "false", "plastic"], ans:1, exp:"'natural' is the correct answer.", working:["'natural' is the correct answer."] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'permit'.", opts:["allow", "forbid", "grant", "approve"], ans:1, exp:"'forbid' is the correct answer.", working:["'forbid' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: Each of the boys ___ a book.", opts:["have", "has", "are having", "were having"], ans:1, exp:"'has' is the correct answer.", working:["'has' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: We have lived here ___ ten years.", opts:["since", "for", "from", "at"], ans:1, exp:"'for' is the correct answer.", working:["'for' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: She is good ___ mathematics.", opts:["in", "at", "on", "for"], ans:1, exp:"'at' is the correct answer.", working:["'at' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: The man ___ car was stolen has reported to the police.", opts:["who", "whom", "whose", "which"], ans:2, exp:"'whose' is the correct answer.", working:["'whose' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: Hardly had he sat down ___ the phone rang.", opts:["than", "when", "then", "that"], ans:1, exp:"'when' is the correct answer.", working:["'when' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: There isn't ___ sugar left.", opts:["many", "much", "few", "a few"], ans:1, exp:"'much' is the correct answer.", working:["'much' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: My father insisted ___ seeing the result.", opts:["in", "at", "on", "to"], ans:2, exp:"'on' is the correct answer.", working:["'on' is the correct answer."] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: If it rains, we ___ indoors.", opts:["will stay", "would stay", "stayed", "would have stayed"], ans:0, exp:"'will stay' is the correct answer.", working:["'will stay' is the correct answer."] },
+    { year:'Practice', q:"Choose the correct spelling.", opts:["neccessary", "necessary", "necesary", "neccesary"], ans:1, exp:"The correct spelling is 'necessary'.", working:["The correct spelling is 'necessary'."] },
+    { year:'Practice', q:"Which of these words is spelt correctly?", opts:["embarass", "embaras", "embarrass", "embarras"], ans:2, exp:"The correct spelling is 'embarrass'.", working:["The correct spelling is 'embarrass'."] },
+    { year:'Practice', q:"Select the correctly spelt word.", opts:["privilege", "priviledge", "privelege", "privilage"], ans:0, exp:"The correct spelling is 'privilege'.", working:["The correct spelling is 'privilege'."] },
+    { year:'Practice', q:"Identify the correctly spelt word.", opts:["seperate", "separete", "seperete", "separate"], ans:3, exp:"The correct spelling is 'separate'.", working:["The correct spelling is 'separate'."] },
+    { year:'Practice', q:"Which spelling is correct?", opts:["recieve", "receive", "receeve", "receve"], ans:1, exp:"The correct spelling is 'receive'.", working:["The correct spelling is 'receive'."] },
+    { year:'Practice', q:"Pick the word with the correct spelling.", opts:["questionaire", "questionnair", "questionnaire", "questionare"], ans:2, exp:"The correct spelling is 'questionnaire'.", working:["The correct spelling is 'questionnaire'."] },
+    { year:'Practice', q:"Which word is correctly written?", opts:["committee", "commitee", "comittee", "committe"], ans:0, exp:"The correct spelling is 'committee'.", working:["The correct spelling is 'committee'."] },
+    { year:'Practice', q:"Neither of the two answers ___ correct.", opts:["is", "are", "were", "have been"], ans:0, exp:"'Neither of' takes a singular verb in formal English.", working:["'Neither of' takes a singular verb in formal English.","Correct answer: is"] },
+    { year:'Practice', q:"By the time we arrived, the match ___.", opts:["has started", "had started", "starts", "was start"], ans:1, exp:"An action completed before another past action takes the past perfect.", working:["An action completed before another past action takes the past perfect.","Correct answer: had started"] },
+    { year:'Practice', q:"She has been living in Kano ___ 2019.", opts:["for", "from", "since", "by"], ans:2, exp:"'Since' marks the starting point of a period.", working:["'Since' marks the starting point of a period.","Correct answer: since"] },
+    { year:'Practice', q:"The news ___ very encouraging.", opts:["are", "were", "is", "have been"], ans:2, exp:"'News' is uncountable and takes a singular verb.", working:["'News' is uncountable and takes a singular verb.","Correct answer: is"] },
+    { year:'Practice', q:"If I ___ you, I would accept the offer.", opts:["am", "was being", "were", "will be"], ans:2, exp:"Unreal conditions use 'were'.", working:["Unreal conditions use 'were'.","Correct answer: were"] },
+    { year:'Practice', q:"He is one of the students who ___ always punctual.", opts:["is", "are", "was", "has been"], ans:1, exp:"'Who' refers to 'students', which is plural.", working:["'Who' refers to 'students', which is plural.","Correct answer: are"] },
+    { year:'Practice', q:"I look forward to ___ from you.", opts:["hear", "heard", "hearing", "be hearing"], ans:2, exp:"'To' is a preposition here, so the -ing form follows.", working:["'To' is a preposition here, so the -ing form follows.","Correct answer: hearing"] },
+    { year:'Practice', q:"The principal, as well as the teachers, ___ present.", opts:["were", "are", "was", "have been"], ans:2, exp:"'As well as' does not change the singular subject.", working:["'As well as' does not change the singular subject.","Correct answer: was"] },
+    { year:'Practice', q:"You have finished your work, ___?", opts:["haven't you", "didn't you", "isn't it", "have you"], ans:0, exp:"A positive statement with 'have finished' takes 'haven't you'.", working:["A positive statement with 'have finished' takes 'haven't you'.","Correct answer: haven't you"] },
+    { year:'Practice', q:"The meeting was put off. 'Put off' means", opts:["cancelled forever", "postponed", "started", "shortened"], ans:1, exp:"To put off is to move to a later time.", working:["To put off is to move to a later time.","Correct answer: postponed"] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'diligent'.", opts:["lazy", "hardworking", "clever", "honest"], ans:1, exp:"Diligent means careful and hardworking.", working:["Diligent means careful and hardworking.","Correct answer: hardworking"] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'scarce'.", opts:["plentiful", "rare", "cheap", "useful"], ans:1, exp:"Scarce means in short supply.", working:["Scarce means in short supply.","Correct answer: rare"] },
+    { year:'Practice', q:"Choose the word nearest in meaning to 'candid'.", opts:["frank", "secretive", "rude", "shy"], ans:0, exp:"Candid means open and honest.", working:["Candid means open and honest.","Correct answer: frank"] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'expand'.", opts:["enlarge", "stretch", "contract", "extend"], ans:2, exp:"Contract means to become smaller.", working:["Contract means to become smaller.","Correct answer: contract"] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'generous'.", opts:["kind", "stingy", "wealthy", "humble"], ans:1, exp:"Stingy means unwilling to give.", working:["Stingy means unwilling to give.","Correct answer: stingy"] },
+    { year:'Practice', q:"Choose the word opposite in meaning to 'ancient'.", opts:["old", "modern", "historic", "rare"], ans:1, exp:"Modern means of the present time.", working:["Modern means of the present time.","Correct answer: modern"] },
+    { year:'Practice', q:"Choose the correctly spelt word.", opts:["accomodation", "accommodation", "acommodation", "accommodasion"], ans:1, exp:"Accommodation has double c and double m.", working:["Accommodation has double c and double m.","Correct answer: accommodation"] },
+    { year:'Practice', q:"Which of these words has the correct spelling?", opts:["occurence", "occurrance", "occurrence", "ocurrence"], ans:2, exp:"Occurrence has double c, double r and ends in -ence.", working:["Occurrence has double c, double r and ends in -ence.","Correct answer: occurrence"] },
+    { year:'Practice', q:"Choose the word that has a silent 'b'.", opts:["table", "rubber", "debt", "number"], ans:2, exp:"The b in 'debt' is not pronounced.", working:["The b in 'debt' is not pronounced.","Correct answer: debt"] },
+    { year:'Practice', q:"Identify the figure of speech: 'He is as brave as a lion.'", opts:["Metaphor", "Simile", "Irony", "Personification"], ans:1, exp:"A comparison using 'as' or 'like' is a simile.", working:["A comparison using 'as' or 'like' is a simile.","Correct answer: Simile"] },
+    // 2023
+    { year:'Practice', q:"In the following sentence, choose the option that correctly fills the gap: The chairman, together with his advisers, _____ prepared the report.", opts:["have","has","were","are"], ans:1, exp:"When 'together with' joins a singular subject to a phrase, the verb agrees with the main (singular) subject — 'chairman'. Use 'has'.", working:["Main subject: 'The chairman' → singular","'Together with his advisers' is a parenthetical phrase — it doesn't change the subject","Singular subject → singular verb: 'has'","Correct: The chairman … **has** prepared the report."] },
+    { year:'Practice', q:"Choose the option nearest in meaning to the underlined word: The professor's <u>verbose</u> lecture bored the students.", opts:["brief","wordy","interesting","technical"], ans:1, exp:"'Verbose' means using more words than needed — wordy/long-winded.", working:["Verbose = Latin verbosus (full of words)","Opposite of concise","Synonym: wordy, long-winded, prolix","Answer: B — wordy"] },
+    { year:'Practice', q:"In each of these sentences, there is one underlined word and one gap. Choose the option that is most nearly opposite in meaning to the underlined word: The speaker was <u>incoherent</u> but the other panelist was ___.", opts:["unclear","loud","articulate","quiet"], ans:2, exp:"Incoherent = unclear, hard to understand. The opposite is articulate (clear, well-expressed).", working:["Incoherent = jumbled, unclear","Antonym needed","Articulate = expressing thoughts clearly","Answer: C — articulate"] },
+    { year:'Practice', q:"The students were asked to _____ from eating in class.", opts:["refrain","restrain","retain","retreat"], ans:0, exp:"'Refrain from' means to stop oneself from doing something. 'Restrain' usually needs an object (restrain someone).", working:["Refrain from = voluntarily stop yourself","Restrain = hold back someone/something else","'Retain' = keep","'Retreat' = move back","Answer: A — refrain"] },
+    { year:'Practice', q:"Select the option that has the same vowel sound as the word: <strong>BARE</strong>", opts:["bar","bear","beer","bid"], ans:1, exp:"BARE is pronounced /bɛː/. BEAR is also /bɛː/ — same vowel sound.", working:["BARE = /bɛː/","BAR = /bɑː/ — different","BEAR = /bɛː/ — same!","BEER = /bɪː/ — different","Answer: B — bear"] },
+    { year:'Practice', q:"Choose the interpretation that best reflects the meaning of this proverb: 'A rolling stone gathers no moss'", opts:["Exercise keeps you healthy","A person who keeps changing never settles or prospers","Nature renews itself constantly","Hard work leads to success"], ans:1, exp:"A person who is always moving/changing jobs/places never builds stability, relationships, or wealth.", working:["Rolling stone = someone always moving","Moss = accumulation (stability, wealth, roots)","No moss = no stability","Answer: B"] },
+    { year:'Practice', q:"Choose the option that best completes the sentence: The new policy will affect _____ lives.", opts:["every body","everybody's","everybodies","everybody"], ans:1, exp:"We need the possessive form: 'everybody's lives'. Everybody is singular, so we add 's.", working:["'Affect' needs an object → whose lives?","Everybody's = possessive of everybody","Answer: B — everybody's"] },
+    { year:'Practice', q:"From the words lettered A to D, choose the word that rhymes with: <strong>THOUGH</strong>", opts:["cough","through","dough","tough"], ans:2, exp:"THOUGH = /ðoʊ/. DOUGH = /doʊ/. Same ending sound!", working:["THOUGH /ðoʊ/","COUGH /kɒf/ — no","THROUGH /θruː/ — no","DOUGH /doʊ/ — yes!","Answer: C — dough"] },
+    { year:'Practice', q:"Choose the grammatically correct sentence.", opts:["Neither the boys nor the girl were present","Neither the boys nor the girl was present","Neither the boys nor the girl are present","Neither the boys nor the girl have been present"], ans:1, exp:"With neither…nor, the verb agrees with the closest subject — 'the girl' (singular) → 'was'.", working:["Neither…nor rule: verb agrees with nearest subject","Nearest subject: 'the girl' — singular","Singular → 'was'","Answer: B"] },
+    { year:'Practice', q:"Identify the figure of speech in: 'The wind whispered through the trees'", opts:["Simile","Metaphor","Personification","Hyperbole"], ans:2, exp:"Giving the wind a human action (whispering) = personification.", working:["Whispered = human action (speech)","Applied to the wind (non-human)","This is personification","Answer: C"] },
+  ],
+  math: [
+    { year:'Practice', q:"Simplify 3/4 + 2/3.", opts:["5/7", "17/12", "6/12", "1/2"], ans:1, exp:"9/12 + 8/12 = 17/12", working:["9/12 + 8/12 = 17/12","Correct answer: 17/12"] },
+    { year:'Practice', q:"Find 15% of \u20a62,400.", opts:["\u20a6360", "\u20a6240", "\u20a6320", "\u20a6400"], ans:0, exp:"0.15 \u00d7 2400 = 360", working:["0.15 \u00d7 2400 = 360","Correct answer: \u20a6360"] },
+    { year:'Practice', q:"Solve 5x \u2212 7 = 18.", opts:["3", "11/5", "25", "5"], ans:3, exp:"5x = 25, so x = 5", working:["5x = 25, so x = 5","Correct answer: 5"] },
+    { year:'Practice', q:"Solve the simultaneous equations x + y = 10 and x \u2212 y = 4. Find x.", opts:["3", "6", "7", "14"], ans:2, exp:"Adding gives 2x = 14, so x = 7", working:["Adding gives 2x = 14, so x = 7","Correct answer: 7"] },
+    { year:'Practice', q:"Find the roots of x\u00b2 \u2212 9 = 0.", opts:["3 only", "\u00b13", "\u00b19", "0 and 9"], ans:1, exp:"x\u00b2 = 9, so x = \u00b13", working:["x\u00b2 = 9, so x = \u00b13","Correct answer: \u00b13"] },
+    { year:'Practice', q:"Evaluate 2\u2075 \u00f7 2\u00b2.", opts:["8", "6", "16", "4"], ans:0, exp:"2^(5\u22122) = 2\u00b3 = 8", working:["2^(5\u22122) = 2\u00b3 = 8","Correct answer: 8"] },
+    { year:'Practice', q:"Simplify \u221a50.", opts:["2\u221a5", "25\u221a2", "10\u221a5", "5\u221a2"], ans:3, exp:"\u221a(25 \u00d7 2) = 5\u221a2", working:["\u221a(25 \u00d7 2) = 5\u221a2","Correct answer: 5\u221a2"] },
+    { year:'Practice', q:"Find the value of log\u2082 32.", opts:["4", "16", "5", "6"], ans:2, exp:"2\u2075 = 32", working:["2\u2075 = 32","Correct answer: 5"] },
+    { year:'Practice', q:"The nth term of an AP is 3n + 2. Find the 10th term.", opts:["30", "32", "35", "15"], ans:1, exp:"3(10) + 2 = 32", working:["3(10) + 2 = 32","Correct answer: 32"] },
+    { year:'Practice', q:"Find the common ratio of the GP 3, 6, 12, 24.", opts:["2", "3", "6", "1/2"], ans:0, exp:"6 \u00f7 3 = 2", working:["6 \u00f7 3 = 2","Correct answer: 2"] },
+    { year:'Practice', q:"Find the sum of the first 10 natural numbers.", opts:["45", "50", "100", "55"], ans:3, exp:"10 \u00d7 11 \u00f7 2 = 55", working:["10 \u00d7 11 \u00f7 2 = 55","Correct answer: 55"] },
+    { year:'Practice', q:"Find the area of a circle of radius 7 cm (\u03c0 = 22/7).", opts:["44 cm\u00b2", "49 cm\u00b2", "154 cm\u00b2", "308 cm\u00b2"], ans:2, exp:"22/7 \u00d7 7\u00b2 = 154", working:["22/7 \u00d7 7\u00b2 = 154","Correct answer: 154 cm\u00b2"] },
+    { year:'Practice', q:"Find the circumference of a circle of diameter 14 cm (\u03c0 = 22/7).", opts:["88 cm", "44 cm", "154 cm", "22 cm"], ans:1, exp:"22/7 \u00d7 14 = 44", working:["22/7 \u00d7 14 = 44","Correct answer: 44 cm"] },
+    { year:'Practice', q:"Find the volume of a cube of side 4 cm.", opts:["64 cm\u00b3", "16 cm\u00b3", "48 cm\u00b3", "96 cm\u00b3"], ans:0, exp:"4\u00b3 = 64", working:["4\u00b3 = 64","Correct answer: 64 cm\u00b3"] },
+    { year:'Practice', q:"What is the sum of the interior angles of a pentagon?", opts:["360\u00b0", "720\u00b0", "900\u00b0", "540\u00b0"], ans:3, exp:"(5 \u2212 2) \u00d7 180 = 540", working:["(5 \u2212 2) \u00d7 180 = 540","Correct answer: 540\u00b0"] },
+    { year:'Practice', q:"Each exterior angle of a regular polygon is 45\u00b0. How many sides has it?", opts:["6", "9", "8", "10"], ans:2, exp:"360 \u00f7 45 = 8", working:["360 \u00f7 45 = 8","Correct answer: 8"] },
+    { year:'Practice', q:"Find the gradient of the line through (1, 2) and (3, 8).", opts:["2", "3", "6", "1/3"], ans:1, exp:"(8 \u2212 2) \u00f7 (3 \u2212 1) = 3", working:["(8 \u2212 2) \u00f7 (3 \u2212 1) = 3","Correct answer: 3"] },
+    { year:'Practice', q:"Find the distance between (0, 0) and (6, 8).", opts:["10", "14", "48", "7"], ans:0, exp:"\u221a(36 + 64) = 10", working:["\u221a(36 + 64) = 10","Correct answer: 10"] },
+    { year:'Practice', q:"Find the midpoint of (2, 4) and (6, 10).", opts:["(8, 14)", "(2, 3)", "(3, 5)", "(4, 7)"], ans:3, exp:"((2+6)/2, (4+10)/2) = (4, 7)", working:["((2+6)/2, (4+10)/2) = (4, 7)","Correct answer: (4, 7)"] },
+    { year:'Practice', q:"If sin \u03b8 = 3/5 and \u03b8 is acute, find cos \u03b8.", opts:["3/4", "5/3", "4/5", "2/5"], ans:2, exp:"cos \u03b8 = \u221a(1 \u2212 9/25) = 4/5", working:["cos \u03b8 = \u221a(1 \u2212 9/25) = 4/5","Correct answer: 4/5"] },
+    { year:'Practice', q:"Differentiate y = 3x\u00b2 + 2x.", opts:["3x + 2", "6x + 2", "6x", "x\u00b3 + x\u00b2"], ans:1, exp:"Multiply by the power, then reduce it by 1", working:["Multiply by the power, then reduce it by 1","Correct answer: 6x + 2"] },
+    { year:'Practice', q:"Find \u222b2x dx.", opts:["x\u00b2 + C", "2x\u00b2 + C", "2 + C", "x + C"], ans:0, exp:"\u222b2x dx = x\u00b2 + C", working:["\u222b2x dx = x\u00b2 + C","Correct answer: x\u00b2 + C"] },
+    { year:'Practice', q:"Find the median of 3, 9, 4, 7, 5.", opts:["4", "7", "5.6", "5"], ans:3, exp:"Ordered: 3, 4, 5, 7, 9", working:["Ordered: 3, 4, 5, 7, 9","Correct answer: 5"] },
+    { year:'Practice', q:"Find the mode of 2, 3, 3, 5, 7, 3, 5.", opts:["5", "4", "3", "7"], ans:2, exp:"3 appears most often", working:["3 appears most often","Correct answer: 3"] },
+    { year:'Practice', q:"Find the range of 12, 5, 19, 8, 3.", opts:["19", "16", "3", "14"], ans:1, exp:"19 \u2212 3 = 16", working:["19 \u2212 3 = 16","Correct answer: 16"] },
+    { year:'Practice', q:"A fair die is thrown once. Find the probability of an even number.", opts:["1/2", "1/3", "1/6", "2/3"], ans:0, exp:"3 even numbers out of 6", working:["3 even numbers out of 6","Correct answer: 1/2"] },
+    { year:'Practice', q:"A bag has 3 red and 5 blue balls. Find the probability of picking a red ball.", opts:["3/5", "5/8", "1/3", "3/8"], ans:3, exp:"3 out of 8 balls", working:["3 out of 8 balls","Correct answer: 3/8"] },
+    { year:'Practice', q:"Find the simple interest on \u20a65,000 at 4% per year for 3 years.", opts:["\u20a6200", "\u20a65,600", "\u20a6600", "\u20a61,200"], ans:2, exp:"5000 \u00d7 4 \u00d7 3 \u00f7 100 = 600", working:["5000 \u00d7 4 \u00d7 3 \u00f7 100 = 600","Correct answer: \u20a6600"] },
+    { year:'Practice', q:"Convert 25 (base ten) to base two.", opts:["10101", "11001", "11010", "10011"], ans:1, exp:"16 + 8 + 1 = 25", working:["16 + 8 + 1 = 25","Correct answer: 11001"] },
+    { year:'Practice', q:"If y varies directly as x and y = 12 when x = 4, find y when x = 7.", opts:["21", "15", "28", "84"], ans:0, exp:"y = 3x, so y = 21", working:["y = 3x, so y = 21","Correct answer: 21"] },
+    { year:'Practice', q:"Simplify: (3² × 2³) ÷ (6²)", opts:["2","3","4","6"], ans:0, exp:"9 × 8 = 72. 6² = 36. 72 ÷ 36 = 2.", working:["3² = 9","2³ = 8","9 × 8 = 72","6² = 36","72 ÷ 36 = **2**","Answer: A"] },
+    { year:'Practice', q:"If the mean of 5, 8, x, 11, and 14 is 10, find x.", opts:["10","12","9","11"], ans:1, exp:"Sum = 10 × 5 = 50. So 5+8+x+11+14 = 50 → 38+x = 50 → x = 12.", working:["Mean = Sum ÷ Count","10 = Sum ÷ 5 → Sum = 50","5+8+x+11+14 = 50","38 + x = 50","x = **12**","Answer: B"] },
+    { year:'Practice', q:"Find the value of x if 2^(x+1) = 16", opts:["3","4","2","5"], ans:0, exp:"16 = 2⁴. So 2^(x+1) = 2⁴ → x+1 = 4 → x = 3.", working:["16 = 2⁴","2^(x+1) = 2⁴","x + 1 = 4","x = **3**","Answer: A"] },
+    { year:'Practice', q:"A rectangle has length 12cm and width 5cm. Find the length of its diagonal.", opts:["13cm","11cm","14cm","17cm"], ans:0, exp:"By Pythagoras: d = √(12² + 5²) = √(144 + 25) = √169 = 13cm.", working:["Pythagoras: d² = l² + w²","d² = 12² + 5² = 144 + 25 = 169","d = √169 = **13cm**","Answer: A"] },
+    { year:'Practice', q:"Factorize completely: x² − 5x + 6", opts:["(x−2)(x−3)","(x+2)(x+3)","(x−6)(x+1)","(x−1)(x−6)"], ans:0, exp:"We need two numbers that multiply to +6 and add to −5: those are −2 and −3.", working:["Product: +6, Sum: −5","Factors: −2 and −3","(x − 2)(x − 3)","Check: x²−3x−2x+6 = x²−5x+6 ✓","Answer: A"] },
+    { year:'Practice', q:"Convert 1101₂ to base 10.", opts:["11","13","15","9"], ans:1, exp:"1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8+4+0+1 = 13.", working:["1 × 2³ = 8","1 × 2² = 4","0 × 2¹ = 0","1 × 2⁰ = 1","Total = 8+4+0+1 = **13**","Answer: B"] },
+    { year:'Practice', q:"The angle of elevation of the top of a tower from a point 50m away is 30°. Find the height of the tower. (tan 30° = 1/√3)", opts:["50/√3 m","50√3 m","50 m","25√3 m"], ans:0, exp:"tan 30° = height/50. height = 50 × tan30° = 50/√3 m.", working:["tan θ = opposite/adjacent","tan 30° = h/50","h = 50 × (1/√3)","h = **50/√3 m**","Answer: A"] },
+    { year:'Practice', q:"If 3x − 2 ≡ 0 (mod 5), find x.", opts:["4","1","2","3"], ans:0, exp:"3x ≡ 2 (mod5). Try x=4: 3×4=12≡2(mod5). ✓", working:["3x ≡ 2 (mod 5)","Try x=1: 3≡3 ✗","Try x=4: 12=2×5+2 ≡ 2 ✓","x = **4**","Answer: A"] },
+    { year:'Practice', q:"A trader bought goods for ₦15,000 and sold at ₦18,000. Find the percentage profit.", opts:["15%","20%","25%","30%"], ans:1, exp:"Profit = 3000. % profit = (3000/15000)×100 = 20%.", working:["Profit = 18000 − 15000 = ₦3000","% profit = (3000/15000) × 100","= (1/5) × 100 = **20%**","Answer: B"] },
+    { year:'Practice', q:"Evaluate: log₁₀(1000) + log₁₀(0.01)", opts:["1","5","2","3"], ans:0, exp:"log(1000)=3, log(0.01)=−2. Sum = 3+(−2) = 1.", working:["log₁₀(1000) = log₁₀(10³) = 3","log₁₀(0.01) = log₁₀(10⁻²) = −2","3 + (−2) = **1**","Answer: A"] },
+  ],
+  physics: [
+    { year:'Practice', q:"Which of these is a fundamental quantity?", opts:["Force", "Speed", "Mass", "Energy"], ans:2, exp:"Mass is a base quantity; the others are derived", working:["Mass is a base quantity; the others are derived","Correct answer: Mass"] },
+    { year:'Practice', q:"What is the SI unit of force?", opts:["Joule", "Newton", "Pascal", "Watt"], ans:1, exp:"Force is measured in newtons", working:["Force is measured in newtons","Correct answer: Newton"] },
+    { year:'Practice', q:"What is the SI unit of power?", opts:["Watt", "Joule", "Newton", "Volt"], ans:0, exp:"Power is measured in watts", working:["Power is measured in watts","Correct answer: Watt"] },
+    { year:'Practice', q:"A car covers 150 m in 10 s. Find its average speed.", opts:["1500 m/s", "10 m/s", "0.07 m/s", "15 m/s"], ans:3, exp:"150 \u00f7 10 = 15", working:["150 \u00f7 10 = 15","Correct answer: 15 m/s"] },
+    { year:'Practice', q:"Find the force needed to give a 4 kg mass an acceleration of 3 m/s\u00b2.", opts:["7 N", "1.3 N", "12 N", "36 N"], ans:2, exp:"F = ma = 4 \u00d7 3", working:["F = ma = 4 \u00d7 3","Correct answer: 12 N"] },
+    { year:'Practice', q:"Find the momentum of a 2 kg body moving at 5 m/s.", opts:["2.5 kg m/s", "10 kg m/s", "7 kg m/s", "25 kg m/s"], ans:1, exp:"p = mv = 2 \u00d7 5", working:["p = mv = 2 \u00d7 5","Correct answer: 10 kg m/s"] },
+    { year:'Practice', q:"How much work is done when a 20 N force moves a body 5 m in its direction?", opts:["100 J", "4 J", "25 J", "15 J"], ans:0, exp:"W = F \u00d7 d = 20 \u00d7 5", working:["W = F \u00d7 d = 20 \u00d7 5","Correct answer: 100 J"] },
+    { year:'Practice', q:"Find the power used in doing 600 J of work in 30 s.", opts:["18000 W", "570 W", "630 W", "20 W"], ans:3, exp:"P = 600 \u00f7 30", working:["P = 600 \u00f7 30","Correct answer: 20 W"] },
+    { year:'Practice', q:"Find the potential energy of a 2 kg mass at a height of 5 m (g = 10 m/s\u00b2).", opts:["10 J", "50 J", "100 J", "25 J"], ans:2, exp:"PE = mgh = 2 \u00d7 10 \u00d7 5", working:["PE = mgh = 2 \u00d7 10 \u00d7 5","Correct answer: 100 J"] },
+    { year:'Practice', q:"A body of mass 500 g has a volume of 100 cm\u00b3. Find its density.", opts:["0.2 g/cm\u00b3", "5 g/cm\u00b3", "50 g/cm\u00b3", "400 g/cm\u00b3"], ans:1, exp:"500 \u00f7 100 = 5", working:["500 \u00f7 100 = 5","Correct answer: 5 g/cm\u00b3"] },
+    { year:'Practice', q:"A force of 50 N acts on an area of 2 m\u00b2. Find the pressure.", opts:["25 Pa", "100 Pa", "52 Pa", "48 Pa"], ans:0, exp:"P = F \u00f7 A = 50 \u00f7 2", working:["P = F \u00f7 A = 50 \u00f7 2","Correct answer: 25 Pa"] },
+    { year:'Practice', q:"Which law states that extension is proportional to load within the elastic limit?", opts:["Boyle's law", "Ohm's law", "Lenz's law", "Hooke's law"], ans:3, exp:"This is Hooke's law", working:["This is Hooke's law","Correct answer: Hooke's law"] },
+    { year:'Practice', q:"Heat travels through a vacuum by", opts:["conduction", "convection", "radiation", "evaporation"], ans:2, exp:"Radiation needs no medium", working:["Radiation needs no medium","Correct answer: radiation"] },
+    { year:'Practice', q:"Convert 27\u00b0C to kelvin.", opts:["246 K", "300 K", "27 K", "327 K"], ans:1, exp:"27 + 273 = 300", working:["27 + 273 = 300","Correct answer: 300 K"] },
+    { year:'Practice', q:"At what Celsius temperature does pure water boil at standard pressure?", opts:["100\u00b0C", "0\u00b0C", "37\u00b0C", "273\u00b0C"], ans:0, exp:"Water boils at 100\u00b0C at standard pressure", working:["Water boils at 100\u00b0C at standard pressure","Correct answer: 100\u00b0C"] },
+    { year:'Practice', q:"Which of these is a longitudinal wave?", opts:["Light wave", "Radio wave", "Water surface ripple", "Sound wave"], ans:3, exp:"Sound travels as compressions and rarefactions", working:["Sound travels as compressions and rarefactions","Correct answer: Sound wave"] },
+    { year:'Practice', q:"The period of a wave is 0.02 s. Find its frequency.", opts:["20 Hz", "200 Hz", "50 Hz", "0.5 Hz"], ans:2, exp:"f = 1 \u00f7 0.02", working:["f = 1 \u00f7 0.02","Correct answer: 50 Hz"] },
+    { year:'Practice', q:"An echo is produced by the", opts:["refraction of sound", "reflection of sound", "diffraction of light", "absorption of sound"], ans:1, exp:"An echo is reflected sound", working:["An echo is reflected sound","Correct answer: reflection of sound"] },
+    { year:'Practice', q:"The image formed by a plane mirror is", opts:["virtual and upright", "real and upright", "real and inverted", "virtual and inverted"], ans:0, exp:"A plane mirror image cannot be caught on a screen", working:["A plane mirror image cannot be caught on a screen","Correct answer: virtual and upright"] },
+    { year:'Practice', q:"The bending of light as it passes from one medium to another is called", opts:["reflection", "diffraction", "dispersion", "refraction"], ans:3, exp:"The change of speed causes refraction", working:["The change of speed causes refraction","Correct answer: refraction"] },
+    { year:'Practice', q:"The splitting of white light into its colours is called", opts:["reflection", "interference", "dispersion", "polarisation"], ans:2, exp:"A prism disperses white light", working:["A prism disperses white light","Correct answer: dispersion"] },
+    { year:'Practice', q:"A current of 2 A flows through a 6 \u03a9 resistor. Find the voltage.", opts:["3 V", "12 V", "8 V", "4 V"], ans:1, exp:"V = IR = 2 \u00d7 6", working:["V = IR = 2 \u00d7 6","Correct answer: 12 V"] },
+    { year:'Practice', q:"Find the total resistance of 3 \u03a9 and 6 \u03a9 connected in series.", opts:["9 \u03a9", "2 \u03a9", "18 \u03a9", "3 \u03a9"], ans:0, exp:"3 + 6 = 9", working:["3 + 6 = 9","Correct answer: 9 \u03a9"] },
+    { year:'Practice', q:"Find the total resistance of 3 \u03a9 and 6 \u03a9 connected in parallel.", opts:["9 \u03a9", "4.5 \u03a9", "18 \u03a9", "2 \u03a9"], ans:3, exp:"(3 \u00d7 6) \u00f7 (3 + 6) = 2", working:["(3 \u00d7 6) \u00f7 (3 + 6) = 2","Correct answer: 2 \u03a9"] },
+    { year:'Practice', q:"Find the charge that passes when 3 A flows for 20 s.", opts:["23 C", "6.7 C", "60 C", "17 C"], ans:2, exp:"Q = It = 3 \u00d7 20", working:["Q = It = 3 \u00d7 20","Correct answer: 60 C"] },
+    { year:'Practice', q:"Which instrument is used to measure electric current?", opts:["Voltmeter", "Ammeter", "Barometer", "Hygrometer"], ans:1, exp:"An ammeter is connected in series", working:["An ammeter is connected in series","Correct answer: Ammeter"] },
+    { year:'Practice', q:"A transformer works on the principle of", opts:["electromagnetic induction", "thermionic emission", "electrolysis", "radioactivity"], ans:0, exp:"A changing current induces an e.m.f.", working:["A changing current induces an e.m.f.","Correct answer: electromagnetic induction"] },
+    { year:'Practice', q:"Which particle carries a negative charge?", opts:["Proton", "Neutron", "Alpha particle", "Electron"], ans:3, exp:"Electrons are negative", working:["Electrons are negative","Correct answer: Electron"] },
+    { year:'Practice', q:"A material with half-life 5 days has mass 80 g. How much remains after 10 days?", opts:["40 g", "10 g", "20 g", "60 g"], ans:2, exp:"Two half-lives: 80 \u2192 40 \u2192 20", working:["Two half-lives: 80 \u2192 40 \u2192 20","Correct answer: 20 g"] },
+    { year:'Practice', q:"Which radiation has the greatest penetrating power?", opts:["Alpha particles", "Gamma rays", "Beta particles", "All are equal"], ans:1, exp:"Gamma rays need thick lead or concrete", working:["Gamma rays need thick lead or concrete","Correct answer: Gamma rays"] },
+    { year:'Practice', q:"Which of the following is a scalar quantity?", opts:["Force","Velocity","Speed","Displacement"], ans:2, exp:"Speed has magnitude only (no direction) — it's a scalar. Velocity, force, and displacement are vectors.", working:["Scalar = magnitude only","Vector = magnitude + direction","Speed = km/h (just a number)","Velocity = km/h + direction","Answer: C — Speed"] },
+    { year:'Practice', q:"A car accelerates from rest to 30 m/s in 10 seconds. Find its acceleration.", opts:["3 m/s²","300 m/s²","0.3 m/s²","30 m/s²"], ans:0, exp:"a = (v−u)/t = (30−0)/10 = 3 m/s².", working:["a = (v − u) / t","u = 0 (starts from rest), v = 30 m/s, t = 10s","a = (30 − 0) / 10","a = **3 m/s²**","Answer: A"] },
+    { year:'Practice', q:"What is the SI unit of pressure?", opts:["Newton","Pascal","Joule","Watt"], ans:1, exp:"Pressure = Force/Area. SI unit is Pascal (Pa) = N/m².", working:["Pressure = Force ÷ Area","SI unit of Force = Newton","SI unit of Area = m²","Pressure unit = N/m² = **Pascal (Pa)**","Answer: B"] },
+    { year:'Practice', q:"An object of mass 5kg moves at 4 m/s. Find its kinetic energy.", opts:["20 J","40 J","10 J","80 J"], ans:1, exp:"KE = ½mv² = ½ × 5 × 16 = 40 J.", working:["KE = ½ × m × v²","m = 5 kg, v = 4 m/s","v² = 16","KE = ½ × 5 × 16 = **40 J**","Answer: B"] },
+    { year:'Practice', q:"Which type of mirror is used as a driving (rear-view) mirror?", opts:["Concave","Plane","Convex","Parabolic"], ans:2, exp:"Convex mirrors give a wider field of view and always form erect, diminished images — ideal for rear-view mirrors.", working:["Rear-view mirror needs: wide view, upright image","Concave: forms inverted large images — no","Plane: limited field of view — no","Convex: wide field, erect image — yes!","Answer: C — Convex"] },
+    { year:'Practice', q:"The frequency of a wave is 500 Hz and its wavelength is 0.4 m. Find the wave speed.", opts:["200 m/s","125 m/s","1250 m/s","20 m/s"], ans:0, exp:"Speed = frequency × wavelength = 500 × 0.4 = 200 m/s.", working:["v = f × λ","f = 500 Hz, λ = 0.4 m","v = 500 × 0.4","v = **200 m/s**","Answer: A"] },
+    { year:'Practice', q:"What happens to the resistance of a conductor when its temperature increases?", opts:["Decreases","Remains same","Increases","Becomes zero"], ans:2, exp:"For metallic conductors, resistance increases with temperature because ions vibrate more and impede electron flow.", working:["Metals: more heat → more ion vibration","More vibration → more electron collisions","More collisions → more opposition to flow = more resistance","Answer: C — Increases"] },
+    { year:'Practice', q:"A body weighs 60 N on earth. If g = 10 m/s², what is its mass?", opts:["6 kg","60 kg","600 kg","0.6 kg"], ans:0, exp:"W = mg → m = W/g = 60/10 = 6 kg.", working:["W = m × g","m = W ÷ g","m = 60 ÷ 10","m = **6 kg**","Answer: A"] },
+    { year:'Practice', q:"Which electromagnetic wave has the highest frequency?", opts:["Radio waves","Infrared","Gamma rays","X-rays"], ans:2, exp:"Gamma rays have the highest frequency (and shortest wavelength) in the electromagnetic spectrum.", working:["EM spectrum (low → high frequency):","Radio → Micro → Infrared → Visible → UV → X-ray → Gamma","Gamma = highest frequency","Answer: C — Gamma rays"] },
+    { year:'Practice', q:"What law states that at constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure?", opts:["Charles' Law","Boyle's Law","Dalton's Law","Avogadro's Law"], ans:1, exp:"Boyle's Law: P × V = constant (at constant T). As P increases, V decreases.", working:["Boyle's Law → temperature constant","P ∝ 1/V (or PV = constant)","Charles' Law → pressure constant","Answer: B — Boyle's Law"] },
+  ],
+  chemistry: [
+    { year:'Practice', q:"What is the chemical symbol for sodium?", opts:["So", "Na", "S", "Sd"], ans:1, exp:"Na comes from the Latin natrium", working:["Na comes from the Latin natrium","Correct answer: Na"] },
+    { year:'Practice', q:"What is the chemical symbol for iron?", opts:["Fe", "Ir", "I", "In"], ans:0, exp:"Fe comes from the Latin ferrum", working:["Fe comes from the Latin ferrum","Correct answer: Fe"] },
+    { year:'Practice', q:"The nucleus of an atom contains", opts:["protons and electrons", "neutrons and electrons", "electrons only", "protons and neutrons"], ans:3, exp:"Electrons move around the nucleus", working:["Electrons move around the nucleus","Correct answer: protons and neutrons"] },
+    { year:'Practice', q:"The mass number of an atom is the total number of", opts:["protons and electrons", "neutrons and electrons", "protons and neutrons", "electrons only"], ans:2, exp:"Mass number = protons + neutrons", working:["Mass number = protons + neutrons","Correct answer: protons and neutrons"] },
+    { year:'Practice', q:"Atoms of the same element with different numbers of neutrons are called", opts:["isomers", "isotopes", "allotropes", "ions"], ans:1, exp:"Isotopes share an atomic number", working:["Isotopes share an atomic number","Correct answer: isotopes"] },
+    { year:'Practice', q:"Diamond and graphite are examples of", opts:["allotropes", "isotopes", "isomers", "compounds"], ans:0, exp:"Both are different forms of carbon", working:["Both are different forms of carbon","Correct answer: allotropes"] },
+    { year:'Practice', q:"An atom that loses an electron becomes a", opts:["negative ion", "neutron", "molecule", "positive ion"], ans:3, exp:"Losing negative charge leaves a positive ion", working:["Losing negative charge leaves a positive ion","Correct answer: positive ion"] },
+    { year:'Practice', q:"Which of these is a noble gas?", opts:["Oxygen", "Nitrogen", "Argon", "Chlorine"], ans:2, exp:"Argon is in Group 18", working:["Argon is in Group 18","Correct answer: Argon"] },
+    { year:'Practice', q:"Which of these is a halogen?", opts:["Sodium", "Chlorine", "Neon", "Calcium"], ans:1, exp:"Halogens are in Group 17", working:["Halogens are in Group 17","Correct answer: Chlorine"] },
+    { year:'Practice', q:"What is the electron arrangement of sodium (atomic number 11)?", opts:["2, 8, 1", "2, 9", "8, 2, 1", "2, 8, 2"], ans:0, exp:"Shells fill as 2, 8, then 1", working:["Shells fill as 2, 8, then 1","Correct answer: 2, 8, 1"] },
+    { year:'Practice', q:"What type of bond is formed when atoms share electrons?", opts:["Ionic", "Metallic", "Hydrogen", "Covalent"], ans:3, exp:"Sharing electrons forms a covalent bond", working:["Sharing electrons forms a covalent bond","Correct answer: Covalent"] },
+    { year:'Practice', q:"What is the chemical formula of water?", opts:["HO\u2082", "H\u2082O\u2082", "H\u2082O", "OH"], ans:2, exp:"Two hydrogen atoms and one oxygen atom", working:["Two hydrogen atoms and one oxygen atom","Correct answer: H\u2082O"] },
+    { year:'Practice', q:"Find the relative molecular mass of H\u2082SO\u2084 (H=1, S=32, O=16).", opts:["49", "98", "96", "82"], ans:1, exp:"2 + 32 + 64 = 98", working:["2 + 32 + 64 = 98","Correct answer: 98"] },
+    { year:'Practice', q:"How many moles are in 36 g of water (H=1, O=16)?", opts:["2", "0.5", "18", "36"], ans:0, exp:"36 \u00f7 18 = 2", working:["36 \u00f7 18 = 2","Correct answer: 2"] },
+    { year:'Practice', q:"What volume does 1 mole of gas occupy at s.t.p.?", opts:["24.4 cm\u00b3", "2.24 dm\u00b3", "11.2 dm\u00b3", "22.4 dm\u00b3"], ans:3, exp:"Molar volume at s.t.p. is 22.4 dm\u00b3", working:["Molar volume at s.t.p. is 22.4 dm\u00b3","Correct answer: 22.4 dm\u00b3"] },
+    { year:'Practice', q:"An acid turns blue litmus paper", opts:["green", "white", "red", "black"], ans:2, exp:"Acids turn blue litmus red", working:["Acids turn blue litmus red","Correct answer: red"] },
+    { year:'Practice', q:"The reaction between an acid and a base to form salt and water is", opts:["hydrolysis", "neutralisation", "fermentation", "polymerisation"], ans:1, exp:"Acid + base gives salt + water", working:["Acid + base gives salt + water","Correct answer: neutralisation"] },
+    { year:'Practice', q:"A solution with a pH of 2 is", opts:["strongly acidic", "neutral", "weakly basic", "strongly basic"], ans:0, exp:"pH well below 7 is strongly acidic", working:["pH well below 7 is strongly acidic","Correct answer: strongly acidic"] },
+    { year:'Practice', q:"Oxidation can be defined as the", opts:["gain of electrons", "gain of hydrogen", "loss of oxygen", "loss of electrons"], ans:3, exp:"Oxidation is loss, reduction is gain", working:["Oxidation is loss, reduction is gain","Correct answer: loss of electrons"] },
+    { year:'Practice', q:"Which gas supports combustion?", opts:["Nitrogen", "Carbon dioxide", "Oxygen", "Argon"], ans:2, exp:"Oxygen supports burning", working:["Oxygen supports burning","Correct answer: Oxygen"] },
+    { year:'Practice', q:"Which gas turns lime water milky?", opts:["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"], ans:1, exp:"It forms insoluble calcium carbonate", working:["It forms insoluble calcium carbonate","Correct answer: Carbon dioxide"] },
+    { year:'Practice', q:"Which is the most abundant gas in air?", opts:["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], ans:0, exp:"Nitrogen is about 78% of air", working:["Nitrogen is about 78% of air","Correct answer: Nitrogen"] },
+    { year:'Practice', q:"A catalyst is a substance that", opts:["is used up in a reaction", "always slows a reaction", "increases the mass of products", "changes the rate of a reaction without being used up"], ans:3, exp:"A catalyst remains chemically unchanged", working:["A catalyst remains chemically unchanged","Correct answer: changes the rate of a reaction without being used up"] },
+    { year:'Practice', q:"Which method separates an insoluble solid from a liquid?", opts:["Distillation", "Chromatography", "Filtration", "Sublimation"], ans:2, exp:"The solid stays on the filter paper", working:["The solid stays on the filter paper","Correct answer: Filtration"] },
+    { year:'Practice', q:"Which method separates liquids with different boiling points?", opts:["Filtration", "Fractional distillation", "Decantation", "Sieving"], ans:1, exp:"The liquid with the lower boiling point distils first", working:["The liquid with the lower boiling point distils first","Correct answer: Fractional distillation"] },
+    { year:'Practice', q:"The simplest alkane is", opts:["methane", "ethane", "ethene", "propane"], ans:0, exp:"Methane has one carbon atom", working:["Methane has one carbon atom","Correct answer: methane"] },
+    { year:'Practice', q:"What is the general formula of alkanes?", opts:["C\u2099H\u2082\u2099", "C\u2099H\u2082\u2099\u208b\u2082", "C\u2099H\u2082\u2099\u208a\u2081OH", "C\u2099H\u2082\u2099\u208a\u2082"], ans:3, exp:"Alkanes are saturated hydrocarbons", working:["Alkanes are saturated hydrocarbons","Correct answer: C\u2099H\u2082\u2099\u208a\u2082"] },
+    { year:'Practice', q:"Which compound contains a carbon to carbon double bond?", opts:["Ethane", "Methane", "Ethene", "Ethanol"], ans:2, exp:"Ethene is C\u2082H\u2084", working:["Ethene is C\u2082H\u2084","Correct answer: Ethene"] },
+    { year:'Practice', q:"The extraction of aluminium from its purified ore is done by", opts:["filtration", "electrolysis", "distillation", "fermentation"], ans:1, exp:"Molten alumina is electrolysed", working:["Molten alumina is electrolysed","Correct answer: electrolysis"] },
+    { year:'Practice', q:"Rusting of iron requires", opts:["oxygen and water", "oxygen only", "water only", "nitrogen and water"], ans:0, exp:"Both must be present", working:["Both must be present","Correct answer: oxygen and water"] },
+    { year:'Practice', q:"What is the atomic number of Carbon?", opts:["6","12","8","14"], ans:0, exp:"Carbon's atomic number is 6 — it has 6 protons. (Mass number is 12.)", working:["Atomic number = number of protons","Carbon → 6 protons","Atomic number = **6**","Note: 12 is the mass number","Answer: A"] },
+    { year:'Practice', q:"Which of the following is an example of a physical change?", opts:["Burning wood","Rusting iron","Melting ice","Exploding dynamite"], ans:2, exp:"Melting ice is physical — water changes state but its chemical formula (H₂O) remains unchanged.", working:["Physical change = no new substance formed","Chemical change = new substance formed","Burning: new CO₂, H₂O formed → chemical","Melting ice: still H₂O → **physical**","Answer: C"] },
+    { year:'Practice', q:"What is the pH of a neutral solution at 25°C?", opts:["0","14","7","4"], ans:2, exp:"A neutral solution (pure water) has pH = 7. Below 7 = acidic, above 7 = alkaline.", working:["pH < 7 → acidic","pH = 7 → neutral","pH > 7 → alkaline/basic","Pure water at 25°C: **pH = 7**","Answer: C"] },
+    { year:'Practice', q:"Which gas is produced when dilute HCl reacts with zinc?", opts:["Oxygen","Chlorine","Hydrogen","Carbon dioxide"], ans:2, exp:"Zn + 2HCl → ZnCl₂ + H₂↑. Hydrogen gas is produced (it pops with a burning splint).", working:["Zn + 2HCl → ZnCl₂ + H₂","Metal + acid → salt + hydrogen","Gas produced = **Hydrogen (H₂)**","Test: burning splint → 'pop' sound","Answer: C"] },
+    { year:'Practice', q:"The number of moles in 44g of CO₂ is: (C=12, O=16)", opts:["1 mol","2 mol","0.5 mol","4 mol"], ans:0, exp:"Molar mass of CO₂ = 12+16+16 = 44 g/mol. Moles = 44/44 = 1 mol.", working:["Molar mass CO₂: 12 + (2×16) = 44 g/mol","Moles = mass / molar mass","Moles = 44 / 44 = **1 mol**","Answer: A"] },
+    { year:'Practice', q:"Which of the following is NOT a greenhouse gas?", opts:["CO₂","CH₄","N₂","H₂O vapor"], ans:2, exp:"N₂ (nitrogen) makes up 78% of the atmosphere but is NOT a greenhouse gas. It doesn't absorb infrared radiation.", working:["Greenhouse gases: CO₂, CH₄, H₂O vapor, N₂O, O₃","N₂ = diatomic nitrogen","N₂ doesn't absorb/emit IR radiation","NOT a greenhouse gas: **N₂**","Answer: C"] },
+    { year:'Practice', q:"What type of bond exists in NaCl?", opts:["Covalent","Metallic","Ionic","Hydrogen"], ans:2, exp:"NaCl forms when Na (metal) transfers an electron to Cl (non-metal) → ionic bond.", working:["Na → Na⁺ (loses 1 electron)","Cl + e⁻ → Cl⁻ (gains 1 electron)","Opposite charges attract → **ionic bond**","Answer: C"] },
+    { year:'Practice', q:"What is the chemical name of the compound with formula CaCO\u2083?", opts:["Calcium carbonate", "Calcium chloride", "Calcium oxide", "Calcium hydroxide"], ans:0, exp:"CaCO\u2083 contains calcium (Ca), carbon (C) and oxygen (O), so it is calcium carbonate.", working:["CaCO\u2083 contains calcium (Ca), carbon (C) and oxygen (O), so it is calcium carbonate.","Correct answer: Calcium carbonate"] },
+    { year:'Practice', q:"Which of the following is the STRONGEST acid?", opts:["Ethanoic acid","Hydrochloric acid","Carbonic acid","Nitrous acid"], ans:1, exp:"HCl is a strong acid — it fully dissociates in water. The others are weak acids.", working:["Strong acid = fully ionises in water","Ethanoic (CH₃COOH) = weak acid","HCl = **strong acid** (fully ionises)","Carbonic acid = weak acid","Answer: B"] },
+    { year:'Practice', q:"Alloys are mixtures of:", opts:["Two non-metals","A metal and a non-metal or two metals","Two liquids","Gases only"], ans:1, exp:"Alloys are mixtures of two or more metals, or a metal with a non-metal (e.g. steel = iron + carbon).", working:["Alloy examples: Bronze (Cu+Sn), Brass (Cu+Zn), Steel (Fe+C)","Composition: metals + metals, or metal + non-metal","Answer: B"] },
+  ],
+  biology: [
+    { year:'Practice', q:"The basic unit of life is the", opts:["tissue", "organ", "system", "cell"], ans:3, exp:"All living things are made of cells", working:["All living things are made of cells","Correct answer: cell"] },
+    { year:'Practice', q:"Which structure is found in plant cells but not in animal cells?", opts:["Nucleus", "Cell membrane", "Cell wall", "Mitochondrion"], ans:2, exp:"Plant cells have a cellulose wall", working:["Plant cells have a cellulose wall","Correct answer: Cell wall"] },
+    { year:'Practice', q:"Which organelle is the site of photosynthesis?", opts:["Ribosome", "Chloroplast", "Nucleus", "Lysosome"], ans:1, exp:"Chloroplasts contain chlorophyll", working:["Chloroplasts contain chlorophyll","Correct answer: Chloroplast"] },
+    { year:'Practice', q:"Protein synthesis takes place in the", opts:["ribosomes", "vacuoles", "lysosomes", "centrioles"], ans:0, exp:"Ribosomes join amino acids", working:["Ribosomes join amino acids","Correct answer: ribosomes"] },
+    { year:'Practice', q:"The movement of water across a selectively permeable membrane is called", opts:["diffusion of gases", "active transport", "transpiration", "osmosis"], ans:3, exp:"Water moves from high to low water potential", working:["Water moves from high to low water potential","Correct answer: osmosis"] },
+    { year:'Practice', q:"A group of similar cells performing the same function is a", opts:["organ", "system", "tissue", "organism"], ans:2, exp:"Cells of one kind form a tissue", working:["Cells of one kind form a tissue","Correct answer: tissue"] },
+    { year:'Practice', q:"Amoeba moves by means of", opts:["cilia", "pseudopodia", "flagella", "legs"], ans:1, exp:"Pseudopodia are temporary extensions", working:["Pseudopodia are temporary extensions","Correct answer: pseudopodia"] },
+    { year:'Practice', q:"Which of these is a fungus?", opts:["Mushroom", "Fern", "Moss", "Spirogyra"], ans:0, exp:"Mushrooms lack chlorophyll and feed on organic matter", working:["Mushrooms lack chlorophyll and feed on organic matter","Correct answer: Mushroom"] },
+    { year:'Practice', q:"Which group of animals has a body covered with feathers?", opts:["Reptiles", "Mammals", "Amphibians", "Birds"], ans:3, exp:"Feathers are unique to birds among living animals", working:["Feathers are unique to birds among living animals","Correct answer: Birds"] },
+    { year:'Practice', q:"An insect has how many pairs of legs?", opts:["Two", "Four", "Three", "Five"], ans:2, exp:"Insects have six legs", working:["Insects have six legs","Correct answer: Three"] },
+    { year:'Practice', q:"The green pigment in leaves is", opts:["haemoglobin", "chlorophyll", "melanin", "carotene"], ans:1, exp:"Chlorophyll absorbs light", working:["Chlorophyll absorbs light","Correct answer: chlorophyll"] },
+    { year:'Practice', q:"Water is carried from the roots to the leaves by the", opts:["xylem", "phloem", "cortex", "cambium"], ans:0, exp:"Xylem conducts water", working:["Xylem conducts water","Correct answer: xylem"] },
+    { year:'Practice', q:"Manufactured food is transported in plants by the", opts:["xylem", "epidermis", "pith", "phloem"], ans:3, exp:"Phloem carries sugars", working:["Phloem carries sugars","Correct answer: phloem"] },
+    { year:'Practice', q:"The loss of water vapour from leaves is called", opts:["respiration", "guttation", "transpiration", "germination"], ans:2, exp:"It occurs mainly through stomata", working:["It occurs mainly through stomata","Correct answer: transpiration"] },
+    { year:'Practice', q:"The male part of a flower is the", opts:["pistil", "stamen", "sepal", "petal"], ans:1, exp:"The stamen produces pollen", working:["The stamen produces pollen","Correct answer: stamen"] },
+    { year:'Practice', q:"The transfer of pollen from anther to stigma is", opts:["pollination", "fertilisation", "germination", "dispersal"], ans:0, exp:"This comes before fertilisation", working:["This comes before fertilisation","Correct answer: pollination"] },
+    { year:'Practice', q:"Digestion of starch begins in the", opts:["stomach", "small intestine", "large intestine", "mouth"], ans:3, exp:"Salivary amylase acts on starch", working:["Salivary amylase acts on starch","Correct answer: mouth"] },
+    { year:'Practice', q:"Which enzyme digests proteins in the stomach?", opts:["Amylase", "Lipase", "Pepsin", "Maltase"], ans:2, exp:"Pepsin works in acidic conditions", working:["Pepsin works in acidic conditions","Correct answer: Pepsin"] },
+    { year:'Practice', q:"Most digested food is absorbed in the", opts:["stomach", "small intestine", "large intestine", "oesophagus"], ans:1, exp:"Villi give a large surface area", working:["Villi give a large surface area","Correct answer: small intestine"] },
+    { year:'Practice', q:"Lack of vitamin C causes", opts:["scurvy", "rickets", "night blindness", "beriberi"], ans:0, exp:"Scurvy affects the gums and skin", working:["Scurvy affects the gums and skin","Correct answer: scurvy"] },
+    { year:'Practice', q:"Lack of iron in the diet may cause", opts:["goitre", "rickets", "scurvy", "anaemia"], ans:3, exp:"Iron is needed to make haemoglobin", working:["Iron is needed to make haemoglobin","Correct answer: anaemia"] },
+    { year:'Practice', q:"Which blood vessels carry blood away from the heart?", opts:["Veins", "Venules", "Arteries", "Lymph vessels"], ans:2, exp:"Arteries leave the heart", working:["Arteries leave the heart","Correct answer: Arteries"] },
+    { year:'Practice', q:"Red blood cells carry oxygen with the help of", opts:["fibrinogen", "haemoglobin", "antibodies", "insulin"], ans:1, exp:"Haemoglobin binds oxygen", working:["Haemoglobin binds oxygen","Correct answer: haemoglobin"] },
+    { year:'Practice', q:"Gaseous exchange in human lungs takes place in the", opts:["alveoli", "trachea", "larynx", "bronchi"], ans:0, exp:"Alveoli have thin, moist walls", working:["Alveoli have thin, moist walls","Correct answer: alveoli"] },
+    { year:'Practice', q:"The part of the brain that controls balance is the", opts:["cerebrum", "medulla oblongata", "hypothalamus", "cerebellum"], ans:3, exp:"The cerebellum coordinates movement and balance", working:["The cerebellum coordinates movement and balance","Correct answer: cerebellum"] },
+    { year:'Practice', q:"Which hormone lowers blood sugar level?", opts:["Adrenaline", "Glucagon", "Insulin", "Thyroxine"], ans:2, exp:"Insulin helps cells take up glucose", working:["Insulin helps cells take up glucose","Correct answer: Insulin"] },
+    { year:'Practice', q:"Malaria is caused by", opts:["a virus", "Plasmodium", "a bacterium", "a fungus"], ans:1, exp:"Female Anopheles mosquitoes transmit Plasmodium", working:["Female Anopheles mosquitoes transmit Plasmodium","Correct answer: Plasmodium"] },
+    { year:'Practice', q:"The genetic material in most organisms is", opts:["DNA", "starch", "lipid", "cellulose"], ans:0, exp:"DNA carries hereditary information", working:["DNA carries hereditary information","Correct answer: DNA"] },
+    { year:'Practice', q:"How many chromosomes are in a normal human body cell?", opts:["23", "44", "48", "46"], ans:3, exp:"There are 23 pairs", working:["There are 23 pairs","Correct answer: 46"] },
+    { year:'Practice', q:"In a food chain, green plants are the", opts:["primary consumers", "secondary consumers", "producers", "decomposers"], ans:2, exp:"They make their own food", working:["They make their own food","Correct answer: producers"] },
+    { year:'Practice', q:"The functional unit of the kidney is the:", opts:["Alveolus","Nephron","Neuron","Villus"], ans:1, exp:"The nephron is the basic functional unit of the kidney — it filters blood and produces urine.", working:["Kidney function = filtering blood","Functional unit = smallest working part","Kidney's unit = **Nephron**","(Alveolus = lung, Neuron = nerve, Villus = small intestine)","Answer: B"] },
+    { year:'Practice', q:"Which blood group is the universal donor?", opts:["AB","A","O","B"], ans:2, exp:"Blood group O has no A or B antigens, so it can donate to any blood group without causing a reaction.", working:["Antigens: A has A, B has B, AB has both, O has neither","No antigens = compatible with all","Universal donor = **O**","Universal recipient = AB","Answer: C"] },
+    { year:'Practice', q:"The powerhouse of the cell is the:", opts:["Nucleus","Ribosome","Mitochondria","Golgi body"], ans:2, exp:"Mitochondria produce ATP (energy) through cellular respiration — hence called the 'powerhouse of the cell'.", working:["ATP = energy currency of cell","Where is ATP made? → Mitochondria","Via cellular respiration: glucose + O₂ → ATP + CO₂ + H₂O","Answer: C — Mitochondria"] },
+    { year:'Practice', q:"Which of the following is NOT a function of the liver?", opts:["Detoxification","Bile production","Insulin production","Glycogen storage"], ans:2, exp:"Insulin is produced by the pancreas (beta cells of islets of Langerhans), NOT the liver.", working:["Liver functions: detoxification, bile, glycogen, urea","Insulin = hormone from **pancreas**","Answer: C — Insulin production"] },
+    { year:'Practice', q:"The process by which organisms maintain a stable internal environment is:", opts:["Homeostasis","Osmoregulation","Thermoregulation","Excretion"], ans:0, exp:"Homeostasis is the overall process of maintaining a stable internal environment (temperature, pH, glucose, etc.).", working:["Homeo = same, stasis = standing","Maintaining constant internal conditions","= **Homeostasis**","Osmoregulation and thermoregulation are types of homeostasis","Answer: A"] },
+    { year:'Practice', q:"During which phase of mitosis do chromosomes line up along the equator of the cell?", opts:["Prophase","Anaphase","Metaphase","Telophase"], ans:2, exp:"Metaphase: chromosomes align at the cell's equatorial plate/metaphase plate.", working:["Mitosis phases: Prophase → Metaphase → Anaphase → Telophase","Metaphase: chromosomes line up at middle","Memory trick: **M**etaphase = **M**iddle","Answer: C"] },
+    { year:'Practice', q:"Phototropism in plants refers to the growth response to:", opts:["Water","Gravity","Light","Touch"], ans:2, exp:"Photo = light. Phototropism = plant growth toward or away from light.", working:["Tropism = growth response","Photo = light","Geotropism = gravity","Thigmotropism = touch","Phototropism = **light**","Answer: C"] },
+    { year:'Practice', q:"Which type of blood cell fights infection?", opts:["Erythrocytes","Thrombocytes","Leucocytes","Platelets"], ans:2, exp:"Leucocytes (white blood cells) are the immune cells that fight bacteria, viruses, and infections.", working:["Erythrocytes = red blood cells (carry O₂)","Thrombocytes = platelets (clotting)","Leucocytes = **white blood cells** (fight infection)","Answer: C"] },
+    { year:'Practice', q:"The gas released during photosynthesis that supports life is:", opts:["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"], ans:2, exp:"Photosynthesis releases oxygen as a byproduct: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.", working:["Products of photosynthesis: glucose + oxygen","Oxygen released into atmosphere","This O₂ is what we breathe","Answer: C — Oxygen"] },
+    { year:'Practice', q:"The theory of evolution by natural selection was proposed by:", opts:["Gregor Mendel","Louis Pasteur","Charles Darwin","Robert Hooke"], ans:2, exp:"Charles Darwin published 'On the Origin of Species' (1859) proposing natural selection as the mechanism of evolution.", working:["Darwin → natural selection","Mendel → genetics/heredity","Pasteur → germ theory","Hooke → discovered cells","Answer: C — Charles Darwin"] },
+  ],
+  economics: [
+    { year:'Practice', q:"The basic economic problem is", opts:["inflation", "unemployment", "scarcity", "taxation"], ans:2, exp:"Wants are unlimited but resources are limited", working:["Wants are unlimited but resources are limited","Correct answer: scarcity"] },
+    { year:'Practice', q:"A list of wants arranged in order of priority is a", opts:["budget deficit", "scale of preference", "demand curve", "supply schedule"], ans:1, exp:"It helps in making choices", working:["It helps in making choices","Correct answer: scale of preference"] },
+    { year:'Practice', q:"The reward for land is", opts:["rent", "wages", "interest", "profit"], ans:0, exp:"Land earns rent", working:["Land earns rent","Correct answer: rent"] },
+    { year:'Practice', q:"The reward for labour is", opts:["rent", "interest", "profit", "wages"], ans:3, exp:"Labour earns wages or salaries", working:["Labour earns wages or salaries","Correct answer: wages"] },
+    { year:'Practice', q:"The reward for capital is", opts:["rent", "wages", "interest", "royalty"], ans:2, exp:"Capital earns interest", working:["Capital earns interest","Correct answer: interest"] },
+    { year:'Practice', q:"The reward for the entrepreneur is", opts:["rent", "profit", "wages", "interest"], ans:1, exp:"The entrepreneur bears risk", working:["The entrepreneur bears risk","Correct answer: profit"] },
+    { year:'Practice', q:"According to the law of demand, as price rises, other things being equal, quantity demanded", opts:["falls", "rises", "stays constant", "doubles"], ans:0, exp:"Price and quantity demanded move in opposite directions", working:["Price and quantity demanded move in opposite directions","Correct answer: falls"] },
+    { year:'Practice', q:"According to the law of supply, as price rises, other things being equal, quantity supplied", opts:["falls", "stays constant", "becomes zero", "rises"], ans:3, exp:"Higher prices encourage producers", working:["Higher prices encourage producers","Correct answer: rises"] },
+    { year:'Practice', q:"The price at which quantity demanded equals quantity supplied is the", opts:["minimum price", "reserve price", "equilibrium price", "cost price"], ans:2, exp:"The market clears at this price", working:["The market clears at this price","Correct answer: equilibrium price"] },
+    { year:'Practice', q:"A normal demand curve slopes", opts:["upward from left to right", "downward from left to right", "vertically", "horizontally"], ans:1, exp:"This reflects the law of demand", working:["This reflects the law of demand","Correct answer: downward from left to right"] },
+    { year:'Practice', q:"Goods used together, such as cars and petrol, are", opts:["complementary goods", "substitute goods", "free goods", "inferior goods"], ans:0, exp:"They are jointly demanded", working:["They are jointly demanded","Correct answer: complementary goods"] },
+    { year:'Practice', q:"Tea and coffee are usually treated as", opts:["complementary goods", "capital goods", "public goods", "substitute goods"], ans:3, exp:"One can replace the other", working:["One can replace the other","Correct answer: substitute goods"] },
+    { year:'Practice', q:"When a small change in price causes a larger percentage change in quantity demanded, demand is", opts:["inelastic", "unitary", "elastic", "perfectly inelastic"], ans:2, exp:"Elasticity is greater than one", working:["Elasticity is greater than one","Correct answer: elastic"] },
+    { year:'Practice', q:"Price falls by 10% and quantity demanded rises by 20%. The price elasticity (in absolute value) is", opts:["0.5", "2", "10", "30"], ans:1, exp:"20 \u00f7 10 = 2", working:["20 \u00f7 10 = 2","Correct answer: 2"] },
+    { year:'Practice', q:"Total revenue is calculated as", opts:["price \u00d7 quantity sold", "price \u00f7 quantity sold", "cost \u00d7 profit", "price + quantity sold"], ans:0, exp:"Revenue is money from sales", working:["Revenue is money from sales","Correct answer: price \u00d7 quantity sold"] },
+    { year:'Practice', q:"Average cost is", opts:["total cost \u00d7 output", "fixed cost \u2212 variable cost", "output \u00f7 total cost", "total cost \u00f7 output"], ans:3, exp:"It is cost per unit", working:["It is cost per unit","Correct answer: total cost \u00f7 output"] },
+    { year:'Practice', q:"Which of these is usually a fixed cost?", opts:["Raw materials", "Fuel used in production", "Rent of factory building", "Wages of casual workers"], ans:2, exp:"It does not change with output in the short run", working:["It does not change with output in the short run","Correct answer: Rent of factory building"] },
+    { year:'Practice', q:"The additional cost of producing one more unit is the", opts:["average cost", "marginal cost", "fixed cost", "total cost"], ans:1, exp:"Marginal means one extra unit", working:["Marginal means one extra unit","Correct answer: marginal cost"] },
+    { year:'Practice', q:"Specialisation of workers in particular tasks is called", opts:["division of labour", "diminishing returns", "capital formation", "labour turnover"], ans:0, exp:"It can raise productivity", working:["It can raise productivity","Correct answer: division of labour"] },
+    { year:'Practice', q:"A business owned by one person is a", opts:["partnership", "public limited company", "cooperative society", "sole proprietorship"], ans:3, exp:"One person owns and controls it", working:["One person owns and controls it","Correct answer: sole proprietorship"] },
+    { year:'Practice', q:"The owners of a limited liability company are its", opts:["debenture holders", "creditors", "shareholders", "customers"], ans:2, exp:"Shares represent ownership", working:["Shares represent ownership","Correct answer: shareholders"] },
+    { year:'Practice', q:"A general rise in the price level is called", opts:["deflation", "inflation", "devaluation", "depreciation"], ans:1, exp:"Money buys less", working:["Money buys less","Correct answer: inflation"] },
+    { year:'Practice', q:"The direct exchange of goods for goods is", opts:["barter", "hire purchase", "credit sale", "arbitrage"], ans:0, exp:"No money is used", working:["No money is used","Correct answer: barter"] },
+    { year:'Practice', q:"Which of these is a function of money?", opts:["Factor of production", "Source of raw materials", "Means of taxation only", "Medium of exchange"], ans:3, exp:"Money makes exchange easier", working:["Money makes exchange easier","Correct answer: Medium of exchange"] },
+    { year:'Practice', q:"The central bank of Nigeria is the", opts:["NDIC", "SEC", "CBN", "FIRS"], ans:2, exp:"CBN means Central Bank of Nigeria", working:["CBN means Central Bank of Nigeria","Correct answer: CBN"] },
+    { year:'Practice', q:"Which of these is a direct tax?", opts:["Value added tax", "Personal income tax", "Import duty", "Excise duty"], ans:1, exp:"It is levied directly on income", working:["It is levied directly on income","Correct answer: Personal income tax"] },
+    { year:'Practice', q:"Which of these is an indirect tax?", opts:["Value added tax", "Personal income tax", "Company income tax", "Capital gains tax"], ans:0, exp:"It is paid through spending", working:["It is paid through spending","Correct answer: Value added tax"] },
+    { year:'Practice', q:"A budget in which expected expenditure exceeds expected revenue is a", opts:["surplus budget", "balanced budget", "capital budget only", "deficit budget"], ans:3, exp:"Spending is greater than income", working:["Spending is greater than income","Correct answer: deficit budget"] },
+    { year:'Practice', q:"GDP measures the value of final goods and services produced", opts:["by citizens abroad only", "by government only", "within a country in a given period", "before a country's independence"], ans:2, exp:"GDP is based on location of production", working:["GDP is based on location of production","Correct answer: within a country in a given period"] },
+    { year:'Practice', q:"National income divided by population gives", opts:["disposable income", "per capita income", "personal income", "real output"], ans:1, exp:"It is income per head", working:["It is income per head","Correct answer: per capita income"] },
+    { year:'Practice', q:"The excess of imports over exports of goods is a", opts:["trade deficit", "trade surplus", "budget surplus", "balanced trade"], ans:0, exp:"More is bought than sold abroad", working:["More is bought than sold abroad","Correct answer: trade deficit"] },
+    { year:'Practice', q:"A tax on imported goods is called a", opts:["quota", "subsidy", "embargo", "tariff"], ans:3, exp:"It raises the price of imports", working:["It raises the price of imports","Correct answer: tariff"] },
+    { year:'Practice', q:"A limit on the quantity of goods that may be imported is a", opts:["tariff", "subsidy", "quota", "devaluation"], ans:2, exp:"It restricts volume", working:["It restricts volume","Correct answer: quota"] },
+    { year:'Practice', q:"The organisation of major oil exporting countries is", opts:["ECOWAS", "OPEC", "IMF", "WTO"], ans:1, exp:"Nigeria is a member", working:["Nigeria is a member","Correct answer: OPEC"] },
+    { year:'Practice', q:"People who are able and willing to work but cannot find jobs are", opts:["unemployed", "retired", "dependants by choice", "self-employed"], ans:0, exp:"This is unemployment", working:["This is unemployment","Correct answer: unemployed"] },
+    { year:'Practice', q:"The law of diminishing marginal utility states that as more units of a good are consumed:", opts:["Total utility decreases","Marginal utility increases","Marginal utility decreases","Total utility remains constant"], ans:2, exp:"Each additional unit consumed gives less extra satisfaction than the previous one — marginal utility falls.", working:["Marginal utility = extra satisfaction from one more unit","1st glass of water = very satisfying","2nd glass = less satisfying","Each extra unit → less utility → **diminishing marginal utility**","Answer: C"] },
+    { year:'Practice', q:"Which of the following is NOT a factor of production?", opts:["Land","Money","Labour","Capital"], ans:1, exp:"The four factors of production are Land, Labour, Capital, and Entrepreneurship. Money is NOT a factor of production.", working:["Factors of production: Land, Labour, Capital, Entrepreneur","Money is a medium of exchange","Not a factor of production: **Money**","Answer: B"] },
+    { year:'Practice', q:"When demand increases and supply remains constant, the equilibrium price will:", opts:["Fall","Rise","Remain the same","Be eliminated"], ans:1, exp:"More demand with same supply → scarcity → sellers charge more → price rises.", working:["Demand curve shifts right","Supply unchanged","At original price: excess demand","Sellers raise prices → new equilibrium at **higher price**","Answer: B"] },
+    { year:'Practice', q:"Which of the following best defines 'opportunity cost'?", opts:["The cost of production","The next best alternative forgone","The profit made from a sale","The total cost of all options"], ans:1, exp:"Opportunity cost = the value of what you give up when you choose one option over the next best alternative.", working:["You have ₦10,000: spend on book OR cinema","Choose book → opportunity cost = the cinema","= value of the **next best alternative forgone**","Answer: B"] },
+    { year:'Practice', q:"A market situation where there is only one seller is known as:", opts:["Oligopoly","Monopoly","Duopoly","Perfect competition"], ans:1, exp:"Monopoly = one seller controls the entire market with no close substitutes.", working:["Mono = one","Monopoly = one seller","Oligopoly = few sellers","Duopoly = two sellers","Answer: B — Monopoly"] },
+  ],
+  government: [
+    { year:'Practice', q:"The supreme power of a state to make and enforce laws is called", opts:["legitimacy", "sovereignty", "federalism", "franchise"], ans:1, exp:"Sovereignty is supreme authority", working:["Sovereignty is supreme authority","Correct answer: sovereignty"] },
+    { year:'Practice', q:"Which of these is an essential feature of a state?", opts:["A defined territory", "A single religion", "A political party", "A single language"], ans:0, exp:"A state needs territory, population, government and sovereignty", working:["A state needs territory, population, government and sovereignty","Correct answer: A defined territory"] },
+    { year:'Practice', q:"The acceptance by the people of a government's right to rule is", opts:["sovereignty", "delegation", "propaganda", "legitimacy"], ans:3, exp:"Legitimacy is accepted authority", working:["Legitimacy is accepted authority","Correct answer: legitimacy"] },
+    { year:'Practice', q:"Government by the people is known as", opts:["oligarchy", "autocracy", "democracy", "theocracy"], ans:2, exp:"Power rests with the people", working:["Power rests with the people","Correct answer: democracy"] },
+    { year:'Practice', q:"Government by a few people is", opts:["monarchy", "oligarchy", "democracy", "anarchy"], ans:1, exp:"Oligarchy means rule by a few", working:["Oligarchy means rule by a few","Correct answer: oligarchy"] },
+    { year:'Practice', q:"Government by religious leaders in the name of God is", opts:["theocracy", "aristocracy", "gerontocracy", "plutocracy"], ans:0, exp:"Theo refers to God", working:["Theo refers to God","Correct answer: theocracy"] },
+    { year:'Practice', q:"Government by the wealthy is", opts:["gerontocracy", "theocracy", "meritocracy", "plutocracy"], ans:3, exp:"Wealth determines who rules", working:["Wealth determines who rules","Correct answer: plutocracy"] },
+    { year:'Practice', q:"A monarchy is headed by a", opts:["president", "prime minister", "king or queen", "military council"], ans:2, exp:"The office is usually hereditary", working:["The office is usually hereditary","Correct answer: king or queen"] },
+    { year:'Practice', q:"The principle that everyone is equal before the law is part of the", opts:["separation of powers", "rule of law", "collective responsibility", "franchise"], ans:1, exp:"A. V. Dicey popularised this principle", working:["A. V. Dicey popularised this principle","Correct answer: rule of law"] },
+    { year:'Practice', q:"A system in which each arm of government limits the others is called", opts:["checks and balances", "fusion of powers", "delegated legislation", "devolution"], ans:0, exp:"It prevents abuse of power", working:["It prevents abuse of power","Correct answer: checks and balances"] },
+    { year:'Practice', q:"The arm of government that makes laws is the", opts:["executive", "judiciary", "civil service", "legislature"], ans:3, exp:"Law making is the legislative function", working:["Law making is the legislative function","Correct answer: legislature"] },
+    { year:'Practice', q:"The arm of government that implements laws is the", opts:["legislature", "judiciary", "executive", "electorate"], ans:2, exp:"The executive carries out laws", working:["The executive carries out laws","Correct answer: executive"] },
+    { year:'Practice', q:"A legislature made up of two chambers is", opts:["unicameral", "bicameral", "federal", "confederal"], ans:1, exp:"Bi means two", working:["Bi means two","Correct answer: bicameral"] },
+    { year:'Practice', q:"Nigeria's National Assembly consists of the Senate and the", opts:["House of Representatives", "House of Chiefs", "House of Lords", "State Assembly"], ans:0, exp:"It is bicameral", working:["It is bicameral","Correct answer: House of Representatives"] },
+    { year:'Practice', q:"In a presidential system, the head of state is", opts:["always a monarch", "chosen by the judiciary", "without executive power", "also the head of government"], ans:3, exp:"The president holds both roles", working:["The president holds both roles","Correct answer: also the head of government"] },
+    { year:'Practice', q:"In a parliamentary system, the head of government is usually the", opts:["chief justice", "speaker", "prime minister", "monarch"], ans:2, exp:"The prime minister leads the cabinet", working:["The prime minister leads the cabinet","Correct answer: prime minister"] },
+    { year:'Practice', q:"A written body of fundamental rules by which a state is governed is a", opts:["manifesto", "constitution", "gazette", "bye-law"], ans:1, exp:"It sets out powers and rights", working:["It sets out powers and rights","Correct answer: constitution"] },
+    { year:'Practice', q:"A constitution that requires a special procedure to amend is", opts:["rigid", "flexible", "unwritten", "temporary"], ans:0, exp:"Amendment is deliberately difficult", working:["Amendment is deliberately difficult","Correct answer: rigid"] },
+    { year:'Practice', q:"The right to vote is called", opts:["plebiscite", "recall", "lobbying", "franchise"], ans:3, exp:"Franchise is also called suffrage", working:["Franchise is also called suffrage","Correct answer: franchise"] },
+    { year:'Practice', q:"A vote by the people on a specific public issue is a", opts:["by-election", "caucus", "referendum", "primary"], ans:2, exp:"The issue is put directly to voters", working:["The issue is put directly to voters","Correct answer: referendum"] },
+    { year:'Practice', q:"The removal of an elected representative by voters before the term ends is", opts:["impeachment", "recall", "prorogation", "dissolution"], ans:1, exp:"Recall is started by the electorate", working:["Recall is started by the electorate","Correct answer: recall"] },
+    { year:'Practice', q:"An organised group that seeks to win and control political power is a", opts:["political party", "pressure group", "civil service", "trade union"], ans:0, exp:"Parties field candidates", working:["Parties field candidates","Correct answer: political party"] },
+    { year:'Practice', q:"A group that seeks to influence policy without seeking to form a government is a", opts:["political party", "cabinet", "electoral college", "pressure group"], ans:3, exp:"It lobbies those in power", working:["It lobbies those in power","Correct answer: pressure group"] },
+    { year:'Practice', q:"The body that conducts federal elections in Nigeria is", opts:["EFCC", "NDLEA", "INEC", "NAFDAC"], ans:2, exp:"Independent National Electoral Commission", working:["Independent National Electoral Commission","Correct answer: INEC"] },
+    { year:'Practice', q:"Civil servants are expected to be politically", opts:["partisan", "neutral", "elected", "hereditary"], ans:1, exp:"They serve any government of the day", working:["They serve any government of the day","Correct answer: neutral"] },
+    { year:'Practice', q:"Public opinion refers to the", opts:["views held by the people on public issues", "decisions of the courts", "orders of the military", "speeches of one leader"], ans:0, exp:"It reflects what citizens think", working:["It reflects what citizens think","Correct answer: views held by the people on public issues"] },
+    { year:'Practice', q:"Nigeria gained independence in", opts:["1963", "1957", "1979", "1960"], ans:3, exp:"1 October 1960", working:["1 October 1960","Correct answer: 1960"] },
+    { year:'Practice', q:"Nigeria became a republic in", opts:["1960", "1966", "1963", "1999"], ans:2, exp:"The Republican Constitution took effect in 1963", working:["The Republican Constitution took effect in 1963","Correct answer: 1963"] },
+    { year:'Practice', q:"The amalgamation of Northern and Southern Nigeria took place in", opts:["1900", "1914", "1922", "1946"], ans:1, exp:"Lord Lugard carried it out", working:["Lord Lugard carried it out","Correct answer: 1914"] },
+    { year:'Practice', q:"The first Nigerian Prime Minister was", opts:["Sir Abubakar Tafawa Balewa", "Dr Nnamdi Azikiwe", "Chief Obafemi Awolowo", "Sir Ahmadu Bello"], ans:0, exp:"He led the federal government from independence", working:["He led the federal government from independence","Correct answer: Sir Abubakar Tafawa Balewa"] },
+    { year:'Practice', q:"Indirect rule in Nigeria is most associated with", opts:["Sir Hugh Clifford", "Sir Arthur Richards", "Sir John Macpherson", "Lord Lugard"], ans:3, exp:"Lugard ruled through traditional rulers", working:["Lugard ruled through traditional rulers","Correct answer: Lord Lugard"] },
+    { year:'Practice', q:"The headquarters of the United Nations is in", opts:["Geneva", "London", "New York", "Paris"], ans:2, exp:"The main headquarters is in New York", working:["The main headquarters is in New York","Correct answer: New York"] },
+    { year:'Practice', q:"The headquarters of the African Union is in", opts:["Abuja", "Addis Ababa", "Accra", "Nairobi"], ans:1, exp:"It is in Ethiopia", working:["It is in Ethiopia","Correct answer: Addis Ababa"] },
+    { year:'Practice', q:"The headquarters of ECOWAS is in", opts:["Abuja", "Lagos", "Accra", "Lom\u00e9"], ans:0, exp:"The Commission sits in Abuja", working:["The Commission sits in Abuja","Correct answer: Abuja"] },
+    { year:'Practice', q:"The United Nations was established in", opts:["1919", "1939", "1960", "1945"], ans:3, exp:"It was founded after the Second World War", working:["It was founded after the Second World War","Correct answer: 1945"] },
+    { year:'Practice', q:"Which of these is a duty of a citizen?", opts:["Holding public office", "Receiving a pension", "Paying taxes", "Owning a car"], ans:2, exp:"Citizens are obliged to pay taxes", working:["Citizens are obliged to pay taxes","Correct answer: Paying taxes"] },
+    { year:'Practice', q:"The doctrine of separation of powers was propounded by:", opts:["John Locke","Jean Bodin","Baron de Montesquieu","Thomas Hobbes"], ans:2, exp:"Baron de Montesquieu (French philosopher, 18th century) developed the doctrine of separation of powers in 'The Spirit of the Laws'.", working:["Separation of powers = legislative, executive, judicial","Proposed by: **Montesquieu**","Locke → social contract","Hobbes → Leviathan","Answer: C"] },
+    { year:'Practice', q:"Federalism is a system of government where power is shared between:", opts:["The president and parliament","Central and component units","Two political parties","Military and civilian governments"], ans:1, exp:"In a federal system, sovereignty is divided between a central (national) government and regional/state governments.", working:["Federal = central + states","Both have defined powers","Nigeria: Federal government + 36 states","Answer: B"] },
+    { year:'Practice', q:"The ECOWAS was established in:", opts:["1960","1975","1963","1980"], ans:1, exp:"ECOWAS (Economic Community of West African States) was established on 28 May 1975 in Lagos, Nigeria.", working:["ECOWAS = Economic Community of West African States","Founded: **28 May 1975**","Treaty of Lagos","Answer: B — 1975"] },
+    { year:'Practice', q:"Which arm of government interprets the law?", opts:["The Executive","The Legislature","The Judiciary","The Military"], ans:2, exp:"The Judiciary (courts) interpret and apply the law. Legislature makes laws, Executive implements them.", working:["Three arms: Executive, Legislature, Judiciary","Executive → implements laws","Legislature → makes laws","**Judiciary → interprets laws**","Answer: C"] },
+  ],
+  literature: [
+    { year:'Practice', q:"The three main genres of literature are prose, poetry and", opts:["biography", "essay", "novel", "drama"], ans:3, exp:"Drama is the third main genre", working:["Drama is the third main genre","Correct answer: drama"] },
+    { year:'Practice', q:"A long fictional story written in prose is a", opts:["sonnet", "ode", "novel", "play"], ans:2, exp:"A novel is extended prose fiction", working:["A novel is extended prose fiction","Correct answer: novel"] },
+    { year:'Practice', q:"The story of a person's life written by that person is", opts:["a biography", "an autobiography", "a novella", "an allegory"], ans:1, exp:"Auto means self", working:["Auto means self","Correct answer: an autobiography"] },
+    { year:'Practice', q:"The story of a person's life written by another person is", opts:["a biography", "an autobiography", "a diary", "a fable"], ans:0, exp:"The writer is not the subject", working:["The writer is not the subject","Correct answer: a biography"] },
+    { year:'Practice', q:"The main idea or message of a literary work is its", opts:["plot", "setting", "diction", "theme"], ans:3, exp:"Theme is the central idea", working:["Theme is the central idea","Correct answer: theme"] },
+    { year:'Practice', q:"The arrangement of events in a story is the", opts:["theme", "tone", "plot", "style"], ans:2, exp:"Plot is the sequence of events", working:["Plot is the sequence of events","Correct answer: plot"] },
+    { year:'Practice', q:"The time and place in which a story happens is the", opts:["conflict", "setting", "climax", "mood"], ans:1, exp:"Setting covers time and place", working:["Setting covers time and place","Correct answer: setting"] },
+    { year:'Practice', q:"The leading character in a work is the", opts:["protagonist", "antagonist", "narrator", "foil"], ans:0, exp:"The story centres on this character", working:["The story centres on this character","Correct answer: protagonist"] },
+    { year:'Practice', q:"The character who opposes the leading character is the", opts:["protagonist", "hero", "confidant", "antagonist"], ans:3, exp:"The antagonist creates opposition", working:["The antagonist creates opposition","Correct answer: antagonist"] },
+    { year:'Practice', q:"The point of highest tension in a story is the", opts:["exposition", "resolution", "climax", "prologue"], ans:2, exp:"It is the turning point", working:["It is the turning point","Correct answer: climax"] },
+    { year:'Practice', q:"An interruption of a story to show earlier events is a", opts:["foreshadowing", "flashback", "soliloquy", "epilogue"], ans:1, exp:"It returns to the past", working:["It returns to the past","Correct answer: flashback"] },
+    { year:'Practice', q:"A hint of what will happen later is", opts:["foreshadowing", "flashback", "satire", "irony"], ans:0, exp:"It prepares the reader", working:["It prepares the reader","Correct answer: foreshadowing"] },
+    { year:'Practice', q:"A story told by a character using 'I' is in the", opts:["second person", "third person omniscient", "third person objective", "first person"], ans:3, exp:"I signals first person", working:["I signals first person","Correct answer: first person"] },
+    { year:'Practice', q:"A narrator who knows the thoughts of all characters is", opts:["unreliable", "absent", "omniscient", "limited"], ans:2, exp:"Omniscient means all knowing", working:["Omniscient means all knowing","Correct answer: omniscient"] },
+    { year:'Practice', q:"A play that ends unhappily, usually with the hero's downfall, is a", opts:["comedy", "tragedy", "farce", "pantomime"], ans:1, exp:"Tragedy ends in downfall or death", working:["Tragedy ends in downfall or death","Correct answer: tragedy"] },
+    { year:'Practice', q:"A light play with a happy ending is a", opts:["comedy", "tragedy", "elegy", "epic"], ans:0, exp:"Comedy amuses and ends happily", working:["Comedy amuses and ends happily","Correct answer: comedy"] },
+    { year:'Practice', q:"A speech in which a character alone on stage reveals his or her thoughts is a", opts:["dialogue", "chorus", "prologue", "soliloquy"], ans:3, exp:"The character speaks to himself or herself", working:["The character speaks to himself or herself","Correct answer: soliloquy"] },
+    { year:'Practice', q:"A remark meant for the audience but not for other characters on stage is an", opts:["epilogue", "act", "aside", "anecdote"], ans:2, exp:"It is a brief private remark", working:["It is a brief private remark","Correct answer: aside"] },
+    { year:'Practice', q:"The conversation between characters is called", opts:["monologue", "dialogue", "narration", "diction"], ans:1, exp:"Dialogue involves two or more speakers", working:["Dialogue involves two or more speakers","Correct answer: dialogue"] },
+    { year:'Practice', q:"The major divisions of a play are called", opts:["acts", "stanzas", "chapters", "cantos"], ans:0, exp:"Acts are divided into scenes", working:["Acts are divided into scenes","Correct answer: acts"] },
+    { year:'Practice', q:"A group of lines forming a unit in a poem is a", opts:["paragraph", "scene", "chapter", "stanza"], ans:3, exp:"Poems are divided into stanzas", working:["Poems are divided into stanzas","Correct answer: stanza"] },
+    { year:'Practice', q:"A poem of fourteen lines is a", opts:["ballad", "limerick", "sonnet", "epic"], ans:2, exp:"A sonnet has fourteen lines", working:["A sonnet has fourteen lines","Correct answer: sonnet"] },
+    { year:'Practice', q:"A poem that mourns the dead is an", opts:["ode", "elegy", "epic", "idyll"], ans:1, exp:"An elegy laments a loss", working:["An elegy laments a loss","Correct answer: elegy"] },
+    { year:'Practice', q:"A poem written in praise of a person or thing is an", opts:["ode", "elegy", "satire", "epitaph"], ans:0, exp:"An ode celebrates its subject", working:["An ode celebrates its subject","Correct answer: ode"] },
+    { year:'Practice', q:"A long narrative poem about heroic deeds is an", opts:["ode", "lyric", "epigram", "epic"], ans:3, exp:"An epic celebrates heroes", working:["An epic celebrates heroes","Correct answer: epic"] },
+    { year:'Practice', q:"A poem that tells a story and is often meant to be sung is a", opts:["sonnet", "elegy", "ballad", "haiku"], ans:2, exp:"Ballads come from song traditions", working:["Ballads come from song traditions","Correct answer: ballad"] },
+    { year:'Practice', q:"Two successive lines that rhyme are a", opts:["quatrain", "couplet", "tercet", "sestet"], ans:1, exp:"Couple means two", working:["Couple means two","Correct answer: couplet"] },
+    { year:'Practice', q:"A stanza of four lines is a", opts:["quatrain", "couplet", "tercet", "octave"], ans:0, exp:"Quat means four", working:["Quat means four","Correct answer: quatrain"] },
+    { year:'Practice', q:"The repetition of initial consonant sounds in nearby words is", opts:["assonance", "onomatopoeia", "rhyme", "alliteration"], ans:3, exp:"For example, big brown bear", working:["For example, big brown bear","Correct answer: alliteration"] },
+    { year:'Practice', q:"The repetition of vowel sounds in nearby words is", opts:["alliteration", "consonance", "assonance", "pun"], ans:2, exp:"Vowel sounds are echoed", working:["Vowel sounds are echoed","Correct answer: assonance"] },
+    { year:'Practice', q:"A word that imitates the sound it describes is an example of", opts:["metaphor", "onomatopoeia", "oxymoron", "euphemism"], ans:1, exp:"For example, buzz or bang", working:["For example, buzz or bang","Correct answer: onomatopoeia"] },
+    { year:'Practice', q:"Deliberate exaggeration for effect is", opts:["hyperbole", "litotes", "euphemism", "simile"], ans:0, exp:"Hyperbole overstates", working:["Hyperbole overstates","Correct answer: hyperbole"] },
+    { year:'Practice', q:"A mild expression used in place of a harsh one is a", opts:["hyperbole", "paradox", "pun", "euphemism"], ans:3, exp:"For example, passed away", working:["For example, passed away","Correct answer: euphemism"] },
+    { year:'Practice', q:"The placing of two opposite words together, as in 'bitter sweet', is", opts:["metonymy", "apostrophe", "oxymoron", "climax"], ans:2, exp:"The words appear contradictory", working:["The words appear contradictory","Correct answer: oxymoron"] },
+    { year:'Practice', q:"Addressing an absent person or an object as if it could hear is", opts:["personification", "apostrophe", "allusion", "irony"], ans:1, exp:"The speaker addresses it directly", working:["The speaker addresses it directly","Correct answer: apostrophe"] },
+    { year:'Practice', q:"A reference to a well-known person, event or work is an", opts:["allusion", "illusion", "analogy only", "epithet"], ans:0, exp:"Allusion relies on shared knowledge", working:["Allusion relies on shared knowledge","Correct answer: allusion"] },
+    { year:'Practice', q:"A work that uses ridicule to expose folly or vice is a", opts:["pastoral", "romance", "hymn", "satire"], ans:3, exp:"Satire aims to correct through ridicule", working:["Satire aims to correct through ridicule","Correct answer: satire"] },
+    { year:'Practice', q:"A story in which characters and events stand for deeper ideas is an", opts:["anecdote", "epilogue", "allegory", "elegy"], ans:2, exp:"It carries a second meaning", working:["It carries a second meaning","Correct answer: allegory"] },
+    { year:'Practice', q:"A story that teaches a moral lesson using animals as characters is called:", opts:["An epic","A fable","A ballad","A sonnet"], ans:1, exp:"A fable is a short story featuring animals with human traits that teaches a moral lesson (e.g. Aesop's Fables).", working:["Fable = animals + moral lesson","Epic = long heroic narrative poem","Ballad = song/poem telling a story","Sonnet = 14-line love poem","Answer: B — Fable"] },
+    { year:'Practice', q:"Which literary device is used in: 'The classroom was a zoo'?", opts:["Simile","Personification","Metaphor","Irony"], ans:2, exp:"A metaphor directly compares two unlike things without using 'like' or 'as'. The classroom IS the zoo (not 'like a zoo').", working:["Simile: 'like a zoo' or 'as wild as a zoo'","Metaphor: direct comparison without like/as","'The classroom was a zoo' → direct comparison = **Metaphor**","Answer: C"] },
+  ],
+  account: [
+    { year:'Practice', q:"The process of recording financial transactions in an orderly way is called", opts:["auditing", "budgeting", "bookkeeping", "costing"], ans:2, exp:"Bookkeeping is the recording stage", working:["Bookkeeping is the recording stage","Correct answer: bookkeeping"] },
+    { year:'Practice', q:"The double entry principle requires that every debit has a corresponding", opts:["debit", "credit", "balance", "receipt"], ans:1, exp:"Each transaction affects two accounts", working:["Each transaction affects two accounts","Correct answer: credit"] },
+    { year:'Practice', q:"The book in which credit sales of goods are first recorded is the", opts:["sales day book", "cash book", "purchases day book", "general journal"], ans:0, exp:"It lists credit sales", working:["It lists credit sales","Correct answer: sales day book"] },
+    { year:'Practice', q:"Credit purchases of goods are first recorded in the", opts:["sales day book", "cash book", "petty cash book", "purchases day book"], ans:3, exp:"It lists credit purchases", working:["It lists credit purchases","Correct answer: purchases day book"] },
+    { year:'Practice', q:"Goods returned by customers are recorded in the", opts:["returns outwards book", "sales day book", "returns inwards book", "cash book"], ans:2, exp:"They come back into the business", working:["They come back into the business","Correct answer: returns inwards book"] },
+    { year:'Practice', q:"Goods returned to suppliers are recorded in the", opts:["returns inwards book", "returns outwards book", "purchases day book", "petty cash book"], ans:1, exp:"They go out to the supplier", working:["They go out to the supplier","Correct answer: returns outwards book"] },
+    { year:'Practice', q:"A document sent by a seller showing details of goods sold on credit is", opts:["an invoice", "a receipt", "a cheque", "a voucher for petty cash"], ans:0, exp:"It states what the buyer owes", working:["It states what the buyer owes","Correct answer: an invoice"] },
+    { year:'Practice', q:"A document sent to a customer to reduce the amount owed is a", opts:["debit note", "invoice", "cheque", "credit note"], ans:3, exp:"It is often issued for returns", working:["It is often issued for returns","Correct answer: credit note"] },
+    { year:'Practice', q:"A document that acknowledges money received is a", opts:["quotation", "order", "receipt", "statement of account"], ans:2, exp:"It is proof of payment", working:["It is proof of payment","Correct answer: receipt"] },
+    { year:'Practice', q:"The book used for small day to day expenses is the", opts:["sales ledger", "petty cash book", "journal proper", "purchases ledger"], ans:1, exp:"It handles minor payments", working:["It handles minor payments","Correct answer: petty cash book"] },
+    { year:'Practice', q:"The system in which the petty cashier's float is restored to a fixed sum is the", opts:["imprest system", "reducing balance system", "suspense system", "accrual system"], ans:0, exp:"The amount spent is reimbursed", working:["The amount spent is reimbursed","Correct answer: imprest system"] },
+    { year:'Practice', q:"The book containing the accounts of a business is the", opts:["invoice", "voucher", "catalogue", "ledger"], ans:3, exp:"Entries are posted to the ledger", working:["Entries are posted to the ledger","Correct answer: ledger"] },
+    { year:'Practice', q:"A list of ledger balances used to check arithmetical accuracy is the", opts:["balance sheet", "cash flow statement", "trial balance", "bank statement"], ans:2, exp:"Total debits should equal total credits", working:["Total debits should equal total credits","Correct answer: trial balance"] },
+    { year:'Practice', q:"An entry on both sides of the cash book is a", opts:["compound interest", "contra entry", "suspense entry", "closing entry"], ans:1, exp:"It moves money between cash and bank", working:["It moves money between cash and bank","Correct answer: contra entry"] },
+    { year:'Practice', q:"Money taken by the owner for personal use is", opts:["drawings", "capital", "revenue", "discount"], ans:0, exp:"Drawings reduce capital", working:["Drawings reduce capital","Correct answer: drawings"] },
+    { year:'Practice', q:"Amounts owed to a business by its customers are", opts:["creditors", "accruals", "loans payable", "debtors"], ans:3, exp:"Debtors are assets", working:["Debtors are assets","Correct answer: debtors"] },
+    { year:'Practice', q:"Amounts a business owes its suppliers are", opts:["debtors", "prepayments", "creditors", "investments"], ans:2, exp:"Creditors are liabilities", working:["Creditors are liabilities","Correct answer: creditors"] },
+    { year:'Practice', q:"Which of these is a non-current asset?", opts:["Stock", "Motor van", "Debtors", "Cash"], ans:1, exp:"It is held for long term use", working:["It is held for long term use","Correct answer: Motor van"] },
+    { year:'Practice', q:"Which of these is a current liability?", opts:["Trade creditors", "Premises", "Capital", "Stock"], ans:0, exp:"It is due within a year", working:["It is due within a year","Correct answer: Trade creditors"] },
+    { year:'Practice', q:"If assets are \u20a6500,000 and liabilities are \u20a6200,000, capital is", opts:["\u20a6700,000", "\u20a6200,000", "\u20a6500,000", "\u20a6300,000"], ans:3, exp:"500,000 \u2212 200,000 = 300,000", working:["500,000 \u2212 200,000 = 300,000","Correct answer: \u20a6300,000"] },
+    { year:'Practice', q:"Sales are \u20a690,000 and cost of goods sold is \u20a660,000. Gross profit is", opts:["\u20a6150,000", "\u20a660,000", "\u20a630,000", "\u20a690,000"], ans:2, exp:"90,000 \u2212 60,000 = 30,000", working:["90,000 \u2212 60,000 = 30,000","Correct answer: \u20a630,000"] },
+    { year:'Practice', q:"Gross profit is \u20a640,000 and expenses are \u20a615,000. Net profit is", opts:["\u20a655,000", "\u20a625,000", "\u20a615,000", "\u20a640,000"], ans:1, exp:"40,000 \u2212 15,000 = 25,000", working:["40,000 \u2212 15,000 = 25,000","Correct answer: \u20a625,000"] },
+    { year:'Practice', q:"Opening stock \u20a610,000, purchases \u20a650,000, closing stock \u20a615,000. Cost of goods sold is", opts:["\u20a645,000", "\u20a675,000", "\u20a655,000", "\u20a625,000"], ans:0, exp:"10,000 + 50,000 \u2212 15,000 = 45,000", working:["10,000 + 50,000 \u2212 15,000 = 45,000","Correct answer: \u20a645,000"] },
+    { year:'Practice', q:"Cost is \u20a62,000 and selling price is \u20a62,500. Mark up on cost is", opts:["20%", "50%", "80%", "25%"], ans:3, exp:"500 \u00f7 2,000 = 25%", working:["500 \u00f7 2,000 = 25%","Correct answer: 25%"] },
+    { year:'Practice', q:"A gross profit of \u20a6500 on sales of \u20a62,500 gives a margin of", opts:["25%", "50%", "20%", "5%"], ans:2, exp:"500 \u00f7 2,500 = 20%", working:["500 \u00f7 2,500 = 20%","Correct answer: 20%"] },
+    { year:'Practice', q:"An asset costing \u20a6100,000 with no scrap value lasts 5 years. Straight line depreciation per year is", opts:["\u20a65,000", "\u20a620,000", "\u20a650,000", "\u20a6100,000"], ans:1, exp:"100,000 \u00f7 5 = 20,000", working:["100,000 \u00f7 5 = 20,000","Correct answer: \u20a620,000"] },
+    { year:'Practice', q:"An asset costs \u20a680,000 and is depreciated at 10% reducing balance. The first year charge is", opts:["\u20a68,000", "\u20a67,200", "\u20a6800", "\u20a672,000"], ans:0, exp:"10% of 80,000 = 8,000", working:["10% of 80,000 = 8,000","Correct answer: \u20a68,000"] },
+    { year:'Practice', q:"Rent paid in advance is a", opts:["accrual", "bad debt", "reserve", "prepayment"], ans:3, exp:"It is a current asset", working:["It is a current asset","Correct answer: prepayment"] },
+    { year:'Practice', q:"Wages owing at the end of the year are", opts:["prepaid expenses", "drawings", "accrued expenses", "revenue"], ans:2, exp:"They are current liabilities", working:["They are current liabilities","Correct answer: accrued expenses"] },
+    { year:'Practice', q:"A debt that cannot be recovered is a", opts:["contra entry", "bad debt", "discount received", "prepayment"], ans:1, exp:"It is written off as an expense", working:["It is written off as an expense","Correct answer: bad debt"] },
+    { year:'Practice', q:"A discount given to encourage prompt payment is a", opts:["cash discount", "trade discount", "bulk purchase price", "commission"], ans:0, exp:"It depends on when payment is made", working:["It depends on when payment is made","Correct answer: cash discount"] },
+    { year:'Practice', q:"A discount given off the list price, usually to other traders, is a", opts:["cash discount", "discount for early payment", "interest", "trade discount"], ans:3, exp:"It is not recorded in the ledger accounts", working:["It is not recorded in the ledger accounts","Correct answer: trade discount"] },
+    { year:'Practice', q:"A statement that explains differences between cash book and bank balances is the", opts:["trial balance", "income statement", "bank reconciliation statement", "balance sheet"], ans:2, exp:"It matches the two records", working:["It matches the two records","Correct answer: bank reconciliation statement"] },
+    { year:'Practice', q:"A cheque issued but not yet presented to the bank is", opts:["uncredited", "unpresented", "dishonoured", "stale"], ans:1, exp:"The bank has not paid it yet", working:["The bank has not paid it yet","Correct answer: unpresented"] },
+    { year:'Practice', q:"The final account of a non trading organisation that shows surplus or deficit is the", opts:["income and expenditure account", "receipts and payments account", "trading account", "manufacturing account"], ans:0, exp:"It is prepared on the accrual basis", working:["It is prepared on the accrual basis","Correct answer: income and expenditure account"] },
+    { year:'Practice', q:"The equivalent of capital in a club's accounts is the", opts:["suspense account", "petty cash", "share premium", "accumulated fund"], ans:3, exp:"It is assets minus liabilities", working:["It is assets minus liabilities","Correct answer: accumulated fund"] },
+    { year:'Practice', q:"Partners' salaries are shown in the", opts:["trading account", "cash flow statement only", "appropriation account", "purchases account"], ans:2, exp:"They are a share of profit", working:["They are a share of profit","Correct answer: appropriation account"] },
+    { year:'Practice', q:"The document that sets out the terms of a partnership is the", opts:["prospectus", "partnership deed", "memorandum of association", "invoice"], ans:1, exp:"It states how profits are shared", working:["It states how profits are shared","Correct answer: partnership deed"] },
+    { year:'Practice', q:"The accounting equation is:", opts:["Assets = Capital + Liabilities","Assets = Capital − Liabilities","Capital = Assets + Liabilities","Liabilities = Assets + Capital"], ans:0, exp:"The fundamental accounting equation: Assets = Capital (Equity) + Liabilities. Everything a business owns (assets) is financed by owners (capital) and creditors (liabilities).", working:["A = C + L","Assets: what you own","Capital: owner's contribution","Liabilities: what you owe","**Assets = Capital + Liabilities**","Answer: A"] },
+    { year:'Practice', q:"Which of the following is NOT an example of a current asset?", opts:["Cash","Debtors","Land","Stock"], ans:2, exp:"Land is a non-current (fixed) asset because it's held long-term. Current assets can be converted to cash within a year.", working:["Current assets: Cash, Debtors, Stock, Prepaid expenses","Non-current assets: Land, Buildings, Equipment","Land → long-term → **NOT a current asset**","Answer: C — Land"] },
+  ],
+  geography: [
+    { year:'Practice', q:"The planet third from the Sun is", opts:["Venus", "Earth", "Mars", "Mercury"], ans:1, exp:"The order is Mercury, Venus, Earth", working:["The order is Mercury, Venus, Earth","Correct answer: Earth"] },
+    { year:'Practice', q:"The spinning of the Earth on its axis is called", opts:["rotation", "revolution", "precipitation", "erosion"], ans:0, exp:"One rotation takes about a day", working:["One rotation takes about a day","Correct answer: rotation"] },
+    { year:'Practice', q:"The movement of the Earth round the Sun is called", opts:["rotation", "convection", "subsidence", "revolution"], ans:3, exp:"It takes about 365\u00bc days", working:["It takes about 365\u00bc days","Correct answer: revolution"] },
+    { year:'Practice', q:"The rotation of the Earth causes", opts:["the seasons only", "earthquakes", "day and night", "volcanoes"], ans:2, exp:"Different sides face the Sun in turn", working:["Different sides face the Sun in turn","Correct answer: day and night"] },
+    { year:'Practice', q:"The line of latitude at 0\u00b0 is the", opts:["Prime Meridian", "Equator", "Tropic of Cancer", "Arctic Circle"], ans:1, exp:"It divides the Earth into two hemispheres", working:["It divides the Earth into two hemispheres","Correct answer: Equator"] },
+    { year:'Practice', q:"The line of longitude at 0\u00b0 is the", opts:["Prime (Greenwich) Meridian", "Equator", "International Date Line", "Tropic of Capricorn"], ans:0, exp:"It passes through Greenwich", working:["It passes through Greenwich","Correct answer: Prime (Greenwich) Meridian"] },
+    { year:'Practice', q:"How many degrees of longitude does the Earth turn through in one hour?", opts:["1\u00b0", "24\u00b0", "30\u00b0", "15\u00b0"], ans:3, exp:"360 \u00f7 24 = 15", working:["360 \u00f7 24 = 15","Correct answer: 15\u00b0"] },
+    { year:'Practice', q:"If it is 12 noon at 0\u00b0 longitude, the local time at 15\u00b0E is", opts:["11 a.m.", "12 noon", "1 p.m.", "3 p.m."], ans:2, exp:"East is ahead by one hour", working:["East is ahead by one hour","Correct answer: 1 p.m."] },
+    { year:'Practice', q:"The innermost layer of the Earth is the", opts:["mantle", "core", "crust", "atmosphere"], ans:1, exp:"The core lies at the centre", working:["The core lies at the centre","Correct answer: core"] },
+    { year:'Practice', q:"Molten rock beneath the Earth's surface is called", opts:["magma", "lava", "basalt", "sediment"], ans:0, exp:"It is called lava after it reaches the surface", working:["It is called lava after it reaches the surface","Correct answer: magma"] },
+    { year:'Practice', q:"Which of these is an igneous rock?", opts:["Limestone", "Sandstone", "Marble", "Granite"], ans:3, exp:"Granite forms from cooled magma", working:["Granite forms from cooled magma","Correct answer: Granite"] },
+    { year:'Practice', q:"Which of these is a sedimentary rock?", opts:["Granite", "Basalt", "Sandstone", "Gneiss"], ans:2, exp:"It forms from compacted sediments", working:["It forms from compacted sediments","Correct answer: Sandstone"] },
+    { year:'Practice', q:"Marble is formed from the metamorphism of", opts:["sandstone", "limestone", "granite", "clay"], ans:1, exp:"Heat and pressure change limestone", working:["Heat and pressure change limestone","Correct answer: limestone"] },
+    { year:'Practice', q:"The breaking down of rocks in place is called", opts:["weathering", "erosion", "deposition", "transportation"], ans:0, exp:"No movement is involved", working:["No movement is involved","Correct answer: weathering"] },
+    { year:'Practice', q:"The dropping of materials carried by a river is called", opts:["weathering", "corrasion", "evaporation", "deposition"], ans:3, exp:"It happens when the river loses energy", working:["It happens when the river loses energy","Correct answer: deposition"] },
+    { year:'Practice', q:"A horseshoe-shaped lake formed from a river meander is", opts:["a crater lake", "a lagoon", "an oxbow lake", "a reservoir"], ans:2, exp:"A meander is cut off", working:["A meander is cut off","Correct answer: an oxbow lake"] },
+    { year:'Practice', q:"A triangular deposit of sediment at a river mouth is a", opts:["gorge", "delta", "waterfall", "levee"], ans:1, exp:"The Niger Delta is an example", working:["The Niger Delta is an example","Correct answer: delta"] },
+    { year:'Practice', q:"The instrument used to measure rainfall is the", opts:["rain gauge", "barometer", "thermometer", "hygrometer"], ans:0, exp:"It collects rainwater", working:["It collects rainwater","Correct answer: rain gauge"] },
+    { year:'Practice', q:"Atmospheric pressure is measured with a", opts:["anemometer", "rain gauge", "wind vane", "barometer"], ans:3, exp:"It reads air pressure", working:["It reads air pressure","Correct answer: barometer"] },
+    { year:'Practice', q:"Wind speed is measured with an", opts:["altimeter", "hygrometer", "anemometer", "seismograph"], ans:2, exp:"Its cups turn with the wind", working:["Its cups turn with the wind","Correct answer: anemometer"] },
+    { year:'Practice', q:"Relative humidity is measured with a", opts:["barometer", "hygrometer", "anemometer", "sundial"], ans:1, exp:"It measures moisture in the air", working:["It measures moisture in the air","Correct answer: hygrometer"] },
+    { year:'Practice', q:"Lines on a map joining places of equal height are", opts:["contours", "isobars", "isotherms", "isohyets"], ans:0, exp:"They show relief", working:["They show relief","Correct answer: contours"] },
+    { year:'Practice', q:"Lines joining places of equal atmospheric pressure are", opts:["isotherms", "contours", "isohyets", "isobars"], ans:3, exp:"Bar refers to pressure", working:["Bar refers to pressure","Correct answer: isobars"] },
+    { year:'Practice', q:"Lines joining places of equal temperature are", opts:["isobars", "isohyets", "isotherms", "contours"], ans:2, exp:"Therm refers to heat", working:["Therm refers to heat","Correct answer: isotherms"] },
+    { year:'Practice', q:"On a map with a scale of 1:50,000, 2 cm represents", opts:["2 km", "1 km", "500 m", "10 km"], ans:1, exp:"2 \u00d7 50,000 cm = 1 km", working:["2 \u00d7 50,000 cm = 1 km","Correct answer: 1 km"] },
+    { year:'Practice', q:"The dry, dusty wind that blows over Nigeria from the Sahara is the", opts:["harmattan", "monsoon", "chinook", "mistral"], ans:0, exp:"It comes from the north-east", working:["It comes from the north-east","Correct answer: harmattan"] },
+    { year:'Practice', q:"The two main rivers of Nigeria meet at", opts:["Onitsha", "Jebba", "Yola", "Lokoja"], ans:3, exp:"The Niger and Benue meet there", working:["The Niger and Benue meet there","Correct answer: Lokoja"] },
+    { year:'Practice', q:"The capital of Nigeria is", opts:["Lagos", "Kano", "Abuja", "Ibadan"], ans:2, exp:"It replaced Lagos in 1991", working:["It replaced Lagos in 1991","Correct answer: Abuja"] },
+    { year:'Practice', q:"The vegetation belt found in the far north-east of Nigeria is mainly", opts:["mangrove swamp", "Sahel savanna", "rain forest", "montane forest"], ans:1, exp:"Rainfall there is very low", working:["Rainfall there is very low","Correct answer: Sahel savanna"] },
+    { year:'Practice', q:"Mangrove swamps in Nigeria are found mainly along the", opts:["coast", "north-eastern border", "Jos Plateau", "Sokoto plains"], ans:0, exp:"They grow in salty, muddy water", working:["They grow in salty, muddy water","Correct answer: coast"] },
+    { year:'Practice', q:"Crude oil in Nigeria is produced mainly in the", opts:["Jos Plateau", "Sokoto Basin", "Mandara Mountains", "Niger Delta"], ans:3, exp:"Most oil fields are there", working:["Most oil fields are there","Correct answer: Niger Delta"] },
+    { year:'Practice', q:"Jos is historically known for the mining of", opts:["diamond", "copper", "tin", "bauxite"], ans:2, exp:"Tin was mined on the Plateau", working:["Tin was mined on the Plateau","Correct answer: tin"] },
+    { year:'Practice', q:"The largest continent by area is", opts:["Africa", "Asia", "Europe", "South America"], ans:1, exp:"Asia is the largest", working:["Asia is the largest","Correct answer: Asia"] },
+    { year:'Practice', q:"The largest ocean is the", opts:["Pacific", "Atlantic", "Indian", "Arctic"], ans:0, exp:"The Pacific is the largest", working:["The Pacific is the largest","Correct answer: Pacific"] },
+    { year:'Practice', q:"The highest mountain in Africa is", opts:["Kenya", "Cameroon", "Elgon", "Kilimanjaro"], ans:3, exp:"Kilimanjaro is in Tanzania", working:["Kilimanjaro is in Tanzania","Correct answer: Kilimanjaro"] },
+    { year:'Practice', q:"The number of people per square kilometre is the", opts:["birth rate", "dependency ratio", "population density", "growth rate"], ans:2, exp:"It measures crowding", working:["It measures crowding","Correct answer: population density"] },
+    { year:'Practice', q:"A count of a country's population is called a", opts:["referendum", "census", "survey of land", "registration of voters"], ans:1, exp:"It is usually periodic", working:["It is usually periodic","Correct answer: census"] },
+    { year:'Practice', q:"The cultivation of crops and rearing of animals together is", opts:["mixed farming", "shifting cultivation", "pastoral nomadism", "monoculture"], ans:0, exp:"It combines both activities", working:["It combines both activities","Correct answer: mixed farming"] },
+    { year:'Practice', q:"Which of the following is the longest river in Africa?", opts:["Zambezi", "Congo", "Nile", "Niger"], ans:2, exp:"The Nile is about 6,650 km long, the longest river in Africa. The Congo and Niger are shorter, and the Amazon is in South America.", working:["The Nile is about 6,650 km long, the longest river in Africa. The Congo and Niger are shorter, and the Amazon is in South America.","Correct answer: Nile"] },
+    { year:'Practice', q:"The movement of people from rural to urban areas is called:", opts:["Emigration","Immigration","Rural-Urban migration","Urbanization"], ans:2, exp:"Rural-urban migration specifically describes the movement of people from the countryside to cities.", working:["Emigration = leaving a country","Immigration = entering a country","Rural-urban migration = countryside → city","Answer: C"] },
+  ],
+
+  commerce: [
+    { year:'Practice', q:"Commerce is concerned with", opts:["only manufacturing", "only farming", "only mining", "the exchange of goods and services"], ans:3, exp:"It covers trade and aids to trade", working:["It covers trade and aids to trade","Correct answer: the exchange of goods and services"] },
+    { year:'Practice', q:"Which of these is an aid to trade?", opts:["Farming", "Fishing", "Banking", "Mining"], ans:2, exp:"It supports buying and selling", working:["It supports buying and selling","Correct answer: Banking"] },
+    { year:'Practice', q:"Which of these is a direct service?", opts:["Farming", "Teaching", "Manufacturing", "Mining"], ans:1, exp:"It is rendered directly to people", working:["It is rendered directly to people","Correct answer: Teaching"] },
+    { year:'Practice', q:"The movement of goods from producer to consumer is the", opts:["chain of distribution", "production line", "value chain only", "factor market"], ans:0, exp:"It links producer and consumer", working:["It links producer and consumer","Correct answer: chain of distribution"] },
+    { year:'Practice', q:"A trader who buys in bulk and sells in smaller quantities to retailers is a", opts:["consumer", "agent", "producer", "wholesaler"], ans:3, exp:"The wholesaler stands between producer and retailer", working:["The wholesaler stands between producer and retailer","Correct answer: wholesaler"] },
+    { year:'Practice', q:"A trader who sells directly to final consumers is a", opts:["wholesaler", "importer", "retailer", "broker"], ans:2, exp:"The retailer is the last link", working:["The retailer is the last link","Correct answer: retailer"] },
+    { year:'Practice', q:"A shop with branches in many places under one management is a", opts:["kiosk", "multiple shop", "hawker's stall", "department store"], ans:1, exp:"It has a central management", working:["It has a central management","Correct answer: multiple shop"] },
+    { year:'Practice', q:"A large shop divided into sections selling different goods is a", opts:["department store", "kiosk", "supermarket only", "mobile shop"], ans:0, exp:"Each section is a department", working:["Each section is a department","Correct answer: department store"] },
+    { year:'Practice', q:"A retail outlet where customers serve themselves is a", opts:["kiosk", "wholesale depot", "pawnshop", "supermarket"], ans:3, exp:"Self service reduces labour cost", working:["Self service reduces labour cost","Correct answer: supermarket"] },
+    { year:'Practice', q:"An agent who buys and sells on behalf of a principal for a commission is a", opts:["consumer", "producer", "broker", "shareholder"], ans:2, exp:"A broker brings buyers and sellers together", working:["A broker brings buyers and sellers together","Correct answer: broker"] },
+    { year:'Practice', q:"Sale in which payment is made later is a", opts:["cash sale", "credit sale", "barter", "auction"], ans:1, exp:"Goods are delivered before payment", working:["Goods are delivered before payment","Correct answer: credit sale"] },
+    { year:'Practice', q:"A system in which goods are used while being paid for in instalments is", opts:["hire purchase", "cash and carry", "barter", "auction"], ans:0, exp:"Ownership passes after the last payment", working:["Ownership passes after the last payment","Correct answer: hire purchase"] },
+    { year:'Practice', q:"In hire purchase, the buyer becomes the owner", opts:["when the goods are delivered", "when the first instalment is paid", "when the contract is signed", "after the final instalment"], ans:3, exp:"The seller keeps ownership until then", working:["The seller keeps ownership until then","Correct answer: after the final instalment"] },
+    { year:'Practice', q:"A person who buys goods from another country is an", opts:["exporter", "consumer only", "importer", "broker only"], ans:2, exp:"Goods come into the country", working:["Goods come into the country","Correct answer: importer"] },
+    { year:'Practice', q:"Goods sold to other countries are", opts:["imports", "exports", "re-exports only", "invisibles only"], ans:1, exp:"Goods go out of the country", working:["Goods go out of the country","Correct answer: exports"] },
+    { year:'Practice', q:"Goods imported and then sold to another country are", opts:["re-exports", "visible imports", "invisible exports", "local goods"], ans:0, exp:"They pass through the country", working:["They pass through the country","Correct answer: re-exports"] },
+    { year:'Practice', q:"The difference between the value of visible exports and visible imports is the balance of", opts:["payments only", "profit", "capital", "trade"], ans:3, exp:"It excludes services", working:["It excludes services","Correct answer: trade"] },
+    { year:'Practice', q:"A tax on goods entering a country is", opts:["income tax", "poll tax", "import duty", "ground rent"], ans:2, exp:"It is levied at the border", working:["It is levied at the border","Correct answer: import duty"] },
+    { year:'Practice', q:"A document describing goods being shipped is a", opts:["cheque", "bill of lading", "receipt for rent", "prospectus"], ans:1, exp:"It is issued by the shipping company", working:["It is issued by the shipping company","Correct answer: bill of lading"] },
+    { year:'Practice', q:"Insurance protects against", opts:["risk of loss", "a rise in price", "a fall in demand only", "competition only"], ans:0, exp:"Insurance transfers risk", working:["Insurance transfers risk","Correct answer: risk of loss"] },
+    { year:'Practice', q:"The amount paid for an insurance policy is the", opts:["claim", "indemnity", "commission", "premium"], ans:3, exp:"It is paid regularly", working:["It is paid regularly","Correct answer: premium"] },
+    { year:'Practice', q:"The principle that a person must be restored to the position before a loss is", opts:["subrogation", "contribution", "indemnity", "proximate cause"], ans:2, exp:"Indemnity prevents profit from loss", working:["Indemnity prevents profit from loss","Correct answer: indemnity"] },
+    { year:'Practice', q:"A person has an insurable interest in property when he or she", opts:["owns no property", "would suffer a financial loss if it were damaged or lost", "is a stranger to the property", "is the insurer"], ans:1, exp:"Without it the contract is a wager", working:["Without it the contract is a wager","Correct answer: would suffer a financial loss if it were damaged or lost"] },
+    { year:'Practice', q:"The Central Bank of Nigeria is the", opts:["banker to commercial banks", "owner of all shops", "largest retailer", "only insurer"], ans:0, exp:"It is the apex bank", working:["It is the apex bank","Correct answer: banker to commercial banks"] },
+    { year:'Practice', q:"Which of these is a function of commercial banks?", opts:["Printing currency notes", "Fixing interest rates for the whole economy", "Issuing coins", "Accepting deposits"], ans:3, exp:"They keep customers' money", working:["They keep customers' money","Correct answer: Accepting deposits"] },
+    { year:'Practice', q:"An account from which money can be withdrawn by cheque is a", opts:["fixed deposit account", "savings account only", "current account", "loan account"], ans:2, exp:"It is for frequent transactions", working:["It is for frequent transactions","Correct answer: current account"] },
+    { year:'Practice', q:"An instruction to a bank to pay a stated sum to a named person is a", opts:["prospectus", "cheque", "receipt", "statement"], ans:1, exp:"It is drawn by the account holder", working:["It is drawn by the account holder","Correct answer: cheque"] },
+    { year:'Practice', q:"A cheque marked with two parallel lines across it is", opts:["crossed", "stale", "open", "post dated"], ans:0, exp:"It must be paid into a bank account", working:["It must be paid into a bank account","Correct answer: crossed"] },
+    { year:'Practice', q:"A cheque presented after six months is", opts:["crossed", "open", "uncrossed", "stale"], ans:3, exp:"It is out of date", working:["It is out of date","Correct answer: stale"] },
+    { year:'Practice', q:"The market for buying and selling shares is the", opts:["commodity market", "black market", "stock exchange", "money lender"], ans:2, exp:"Shares are traded there", working:["Shares are traded there","Correct answer: stock exchange"] },
+    { year:'Practice', q:"A share of the profit paid to shareholders is a", opts:["premium", "dividend", "interest", "commission"], ans:1, exp:"Dividends depend on profit", working:["Dividends depend on profit","Correct answer: dividend"] },
+    { year:'Practice', q:"A document inviting the public to buy shares in a company is a", opts:["prospectus", "invoice", "bill of lading", "debenture"], ans:0, exp:"It describes the company", working:["It describes the company","Correct answer: prospectus"] },
+    { year:'Practice', q:"Money borrowed by a company and secured on its assets is a", opts:["ordinary share", "dividend", "bonus share", "debenture"], ans:3, exp:"A debenture holder is a creditor", working:["A debenture holder is a creditor","Correct answer: debenture"] },
+    { year:'Practice', q:"The regulation of advertising in Nigeria is carried out by", opts:["CBN", "NAFDAC", "APCON", "FIRS"], ans:2, exp:"Advertising Practitioners Council of Nigeria", working:["Advertising Practitioners Council of Nigeria","Correct answer: APCON"] },
+    { year:'Practice', q:"The main purpose of advertising is to", opts:["raise taxes", "inform and persuade buyers", "print money", "control prices"], ans:1, exp:"It promotes goods and services", working:["It promotes goods and services","Correct answer: inform and persuade buyers"] },
+    { year:'Practice', q:"The agency in Nigeria that controls the quality of food and drugs is", opts:["NAFDAC", "INEC", "JAMB", "NNPC"], ans:0, exp:"It protects consumers", working:["It protects consumers","Correct answer: NAFDAC"] },
+    { year:'Practice', q:"Packaging of goods helps to", opts:["reduce competition", "raise taxes", "remove middlemen", "protect and promote the goods"], ans:3, exp:"It protects and advertises", working:["It protects and advertises","Correct answer: protect and promote the goods"] },
+    { year:'Practice', q:"The difference between cost price and selling price when selling above cost is the", opts:["premium", "tariff", "profit", "overdraft"], ans:2, exp:"Selling price exceeds cost", working:["Selling price exceeds cost","Correct answer: profit"] },
+    { year:'Practice', q:"Which of the following is a function of a commercial bank?", opts:["Printing currency","Accepting deposits","Setting interest rates","Regulating other banks"], ans:1, exp:"Commercial banks accept deposits from customers and lend money. Currency printing is done by the central bank.", working:["Commercial bank functions: accept deposits, grant loans, transfer funds","Printing currency → Central Bank (CBN in Nigeria)","Answer: B — Accepting deposits"] },
+    { year:'Practice', q:"The process of buying goods in large quantities and selling in smaller quantities is done by:", opts:["Retailers","Manufacturers","Wholesalers","Exporters"], ans:2, exp:"Wholesalers buy in bulk from manufacturers and sell in smaller quantities to retailers.", working:["Manufacturer → Wholesaler → Retailer → Consumer","Wholesaler: buys large → sells smaller","Answer: C — Wholesalers"] },
+  ],
+};
+
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+let state = {
+  selectedSubjects: ['english'],
+  selectedYear: 'mixed',
+  mode: 'exam',
+  questions: [],
+  answers: {},
+  currentQ: 0,
+  currentSubject: 'english',
+  timer: null,
+  timeLeft: 7200,
+  examStarted: false,
+  subjectBoundaries: {},
+  flagged: {},
+};
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  }, 1200);
+  renderSubjectGrid();
+});
+
+function renderSubjectGrid() {
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = SUBJECTS.map(s => `
+    <button class="subj-btn ${s.compulsory ? 'selected locked' : ''}" 
+      id="sbtn-${s.id}"
+      onclick="toggleSubject('${s.id}')"
+      ${s.compulsory ? 'disabled' : ''}>
+      <span class="s-icon">${s.icon}</span>${s.name}${s.compulsory ? '<br><small style="font-size:10px;opacity:.7">Compulsory</small>' : ''}
+    </button>
+  `).join('');
+}
+
+function toggleSubject(id) {
+  if (state.selectedSubjects.includes(id)) {
+    state.selectedSubjects = state.selectedSubjects.filter(s => s !== id);
+    document.getElementById('sbtn-'+id)?.classList.remove('selected');
+  } else {
+    if (state.selectedSubjects.length >= 4) {
+      showToast('⚠️ You can only select 4 subjects (English is compulsory)', 'error');
+      return;
+    }
+    state.selectedSubjects.push(id);
+    document.getElementById('sbtn-'+id)?.classList.add('selected');
+  }
+  updateStartBtn();
+}
+
+function selectCombo(combo) {
+  // Reset all
+  SUBJECTS.forEach(s => {
+    if (!s.compulsory) document.getElementById('sbtn-'+s.id)?.classList.remove('selected');
+  });
+  state.selectedSubjects = ['english'];
+  COMBOS[combo].forEach(id => {
+    if (id !== 'english') {
+      state.selectedSubjects.push(id);
+      document.getElementById('sbtn-'+id)?.classList.add('selected');
+    }
+  });
+  updateStartBtn();
+  showToast('✅ Combination set! Ready to start.', 'success');
+}
+
+function selectYear(year, btn) {
+  state.selectedYear = year;
+  document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function selectMode(mode, card) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+function updateStartBtn() {
+  const btn = document.getElementById('startBtn');
+  btn.disabled = state.selectedSubjects.length < 4;
+  btn.textContent = state.selectedSubjects.length < 4
+    ? `Select ${4 - state.selectedSubjects.length} more subject${4 - state.selectedSubjects.length>1?'s':''}`
+    : '🚀 Start Exam →';
+}
+
+// ══════════════════════════════════════════════════════
+//  BUILD EXAM
+// ══════════════════════════════════════════════════════
+function startExam() {
+  if (state.selectedSubjects.length < 4) return;
+
+  // Build question list — 180 questions total
+  // English: 60 questions | Other subjects: 40 questions each
+  state.questions = [];
+  state.subjectBoundaries = {};
+  let idx = 0;
+
+  state.selectedSubjects.forEach(subj => {
+    const target = subj === 'english' ? 60 : 40;
+    let pool = QB[subj] || [];
+    if (state.selectedYear !== 'mixed') {
+      pool = pool.filter(q => String(q.year) === state.selectedYear);
+      if (pool.length === 0) pool = QB[subj] || [];
+    }
+    // Shuffle and take up to the target. Each question appears only once.
+    const taken = [...pool].sort(() => Math.random() - 0.5)
+      .slice(0, target)
+      .map((q, i) => ({...q, subject: subj, globalIdx: idx + i }));
+    state.subjectBoundaries[subj] = { start: idx, end: idx + taken.length - 1 };
+    state.questions.push(...taken);
+    idx += taken.length;
+  });
+
+  state.answers = {};
+  state.flagged = {};
+  state.currentQ = 0;
+  state.currentSubject = state.selectedSubjects[0];
+
+  // Timer
+  if (state.mode === 'exam') state.timeLeft = 7200;
+  else if (state.mode === 'speed') state.timeLeft = 2700;
+  else state.timeLeft = Infinity;
+
+  showScreen('exam');
+  renderExam();
+  if (state.mode !== 'practice') startTimer();
+}
+
+function renderExam() {
+  // Header
+  document.getElementById('hSubject').textContent = 'JAMB UTME Practice';
+  document.getElementById('hCandidate').textContent = 'Candidate';
+  document.getElementById('hYear').textContent = state.selectedYear === 'mixed' ? 'Mixed Practice' : state.selectedYear;
+
+  renderNavPanel();
+  renderSubjectTabs();
+  renderQuestion();
+}
+
+function renderNavPanel() {
+  const panel = document.getElementById('navPanel');
+  panel.innerHTML = state.selectedSubjects.map(subj => {
+    const s = SUBJECTS.find(x => x.id === subj);
+    const bounds = state.subjectBoundaries[subj];
+    const subjectTotal = bounds.end - bounds.start + 1;
+    const nums = Array.from({length: subjectTotal}, (_, i) => {
+      const gi = bounds.start + i;
+      const isCurrent = gi === state.currentQ;
+      const isAnswered = state.answers[gi] !== undefined;
+      const isWrong = isAnswered && state.answers[gi].correct === false;
+      let cls = 'q-num';
+      if (isCurrent) cls += ' current';
+      else if (isWrong) cls += ' wrong';
+      else if (isAnswered) cls += ' answered';
+      return `<div class="${cls}" onclick="goToQuestion(${gi})">${i+1}</div>`;
+    }).join('');
+    return `<div class="nav-subject-title">${s?.icon} ${s?.name}</div><div class="q-grid">${nums}</div>`;
+  }).join('');
+}
+
+function renderSubjectTabs() {
+  const tabs = document.getElementById('subjectTabs');
+  tabs.innerHTML = state.selectedSubjects.map(subj => {
+    const s = SUBJECTS.find(x => x.id === subj);
+    const bounds = state.subjectBoundaries[subj];
+    const subjectTotal = bounds.end - bounds.start + 1;
+    const answered = Object.keys(state.answers).filter(k => +k >= bounds.start && +k <= bounds.end).length;
+    return `<button class="s-tab ${state.currentSubject === subj ? 'active' : ''}" 
+      onclick="switchSubject('${subj}')">
+      ${s?.icon} ${s?.name} <span class="count">(${answered}/${subjectTotal})</span>
+    </button>`;
+  }).join('');
+}
+
+function switchSubject(subj) {
+  state.currentSubject = subj;
+  state.currentQ = state.subjectBoundaries[subj].start;
+  renderNavPanel();
+  renderSubjectTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentQ];
+  if (!q) return;
+
+  const total = state.questions.length;
+  const subj = SUBJECTS.find(s => s.id === q.subject);
+  const bounds = state.subjectBoundaries[q.subject];
+  const localNum = state.currentQ - bounds.start + 1;
+
+  const subjectTotal = bounds.end - bounds.start + 1;
+  document.getElementById('qLabel').textContent = `Question ${localNum} of ${subjectTotal} — ${subj?.name}`;
+  document.getElementById('qYear').textContent = `JAMB ${q.year}`;
+  document.getElementById('qText').innerHTML = q.q;
+  document.getElementById('feedbackBox').innerHTML = '';
+
+  // Progress
+  const answered = Object.keys(state.answers).length;
+  document.getElementById('progressBar').style.width = `${(answered/total)*100}%`;
+
+  // Options
+  const list = document.getElementById('optionsList');
+  const letters = ['A','B','C','D'];
+  const saved = state.answers[state.currentQ];
+
+  list.innerHTML = q.opts.map((opt, i) => {
+    let cls = 'option-btn';
+    if (saved !== undefined) {
+      cls += ' disabled';
+      if (i === q.ans) cls += ' correct';
+      else if (i === saved.choice) cls += ' wrong-pick';
+    }
+    return `<button class="${cls}" onclick="answerQuestion(${i})">
+      <span class="option-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  // Show saved feedback
+  if (saved !== undefined) {
+    showFeedback(q, saved.choice, false);
+  }
+
+  // Flag button
+  const flagBtn = document.getElementById('flagBtn');
+  flagBtn.textContent = state.flagged[state.currentQ] ? '🚩 Flagged' : '🚩 Flag';
+  flagBtn.style.borderColor = state.flagged[state.currentQ] ? 'var(--gold)' : 'var(--border)';
+}
+
+function answerQuestion(choiceIdx) {
+  if (state.answers[state.currentQ] !== undefined) return; // already answered
+
+  const q = state.questions[state.currentQ];
+  const isCorrect = choiceIdx === q.ans;
+
+  state.answers[state.currentQ] = { choice: choiceIdx, correct: isCorrect };
+
+  // Update option styles
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === choiceIdx) btn.classList.add('wrong-pick');
+  });
+
+  showFeedback(q, choiceIdx, true);
+  renderNavPanel();
+  renderSubjectTabs();
+
+  // Auto-advance after 1.5s if correct
+  if (isCorrect) {
+    setTimeout(() => {
+      if (state.currentQ < state.questions.length - 1) nextQuestion();
+    }, 1200);
+  }
+
+  // Update progress
+  const answered = Object.keys(state.answers).length;
+  document.getElementById('progressBar').style.width = `${(answered/state.questions.length)*100}%`;
+}
+
+function showFeedback(q, choice, animate) {
+  const isCorrect = choice === q.ans;
+  const letters = ['A','B','C','D'];
+
+  const workingsHTML = q.working ? `
+    <button class="show-workings-btn" onclick="toggleWorkings(this)">📐 Show Step-by-Step Workings</button>
+    <div class="workings-box" id="workingsBox-${state.currentQ}">
+      <h4>📐 Step-by-Step Solution:</h4>
+      ${q.working.map((step,i) => `<p class="step"><strong>Step ${i+1}:</strong> ${step}</p>`).join('')}
+    </div>` : '';
+
+  document.getElementById('feedbackBox').innerHTML = `
+    <div class="feedback-box ${isCorrect ? 'correct-fb' : 'wrong-fb'}">
+      <div class="fb-title ${isCorrect ? 'c' : 'w'}">${isCorrect ? '✅ Correct! Well Done!' : '❌ Incorrect — Let\'s Learn!'}</div>
+      ${!isCorrect ? `<div class="fb-text">The correct answer is <strong style="color:var(--green)">${letters[q.ans]}. ${q.opts[q.ans]}</strong></div>` : ''}
+      <div class="fb-text" style="margin-top:${isCorrect?'0':'12px'}">${q.exp}</div>
+      ${workingsHTML}
+    </div>`;
+}
+
+function toggleWorkings(btn) {
+  const box = document.getElementById(`workingsBox-${state.currentQ}`);
+  if (box) {
+    box.classList.toggle('visible');
+    btn.textContent = box.classList.contains('visible') ? '📐 Hide Workings' : '📐 Show Step-by-Step Workings';
+  }
+}
+
+function goToQuestion(idx) {
+  state.currentQ = idx;
+  state.currentSubject = state.questions[idx].subject;
+  renderNavPanel();
+  renderSubjectTabs();
+  renderQuestion();
+}
+
+function prevQuestion() {
+  const bounds = state.subjectBoundaries[state.currentSubject];
+  if (state.currentQ > bounds.start) {
+    state.currentQ--;
+    renderNavPanel();
+    renderQuestion();
+  } else {
+    // Go to previous subject
+    const idx = state.selectedSubjects.indexOf(state.currentSubject);
+    if (idx > 0) {
+      const prevSubj = state.selectedSubjects[idx-1];
+      switchSubject(prevSubj);
+      state.currentQ = state.subjectBoundaries[prevSubj].end;
+      renderNavPanel();
+      renderSubjectTabs();
+      renderQuestion();
+    }
+  }
+}
+
+function nextQuestion() {
+  const bounds = state.subjectBoundaries[state.currentSubject];
+  if (state.currentQ < bounds.end) {
+    state.currentQ++;
+    renderNavPanel();
+    renderQuestion();
+  } else {
+    // Go to next subject
+    const idx = state.selectedSubjects.indexOf(state.currentSubject);
+    if (idx < state.selectedSubjects.length - 1) {
+      switchSubject(state.selectedSubjects[idx+1]);
+    } else {
+      showToast('🎉 You\'ve reached the last question! Submit when ready.', 'success');
+    }
+  }
+}
+
+function flagQuestion() {
+  state.flagged[state.currentQ] = !state.flagged[state.currentQ];
+  const btn = document.getElementById('flagBtn');
+  btn.textContent = state.flagged[state.currentQ] ? '🚩 Flagged' : '🚩 Flag';
+  btn.style.borderColor = state.flagged[state.currentQ] ? 'var(--gold)' : 'var(--border)';
+}
+
+// ══════════════════════════════════════════════════════
+//  TIMER
+// ══════════════════════════════════════════════════════
+function startTimer() {
+  if (state.timer) clearInterval(state.timer);
+  updateTimerDisplay();
+  state.timer = setInterval(() => {
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timer);
+      showToast('⏰ Time is up! Submitting your exam...', 'error');
+      setTimeout(() => submitExam(), 2000);
+      return;
+    }
+    state.timeLeft--;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  if (!el || state.timeLeft === Infinity) { if(el) el.textContent = '∞'; return; }
+  const h = Math.floor(state.timeLeft / 3600);
+  const m = Math.floor((state.timeLeft % 3600) / 60);
+  const s = state.timeLeft % 60;
+  el.textContent = `${String(h).padStart(1,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warning', state.timeLeft < 300);
+}
+
+function confirmSubmit() {
+  submitExam();
+}
+
+// ══════════════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════════════
+function submitExam() {
+  clearInterval(state.timer);
+  const total = state.questions.length;
+  const correct = Object.values(state.answers).filter(a => a.correct).length;
+  const wrong = Object.values(state.answers).filter(a => !a.correct).length;
+  const unanswered = total - Object.keys(state.answers).length;
+
+  // JAMB scoring: each correct = 400/total points (total 400)
+  const score = Math.round((correct / total) * 400);
+
+  // Render results
+  const circle = document.getElementById('scoreCircle');
+  circle.className = 'score-circle-inner ' + (score >= 280 ? 'excellent' : score >= 200 ? 'good' : 'poor');
+  document.getElementById('scoreBig').textContent = score;
+  document.getElementById('scoreBig').style.color = score >= 280 ? 'var(--green)' : score >= 200 ? 'var(--gold)' : 'var(--red)';
+
+  const labels = {
+    excellent: ['🎉 Outstanding! You\'re JAMB Ready!', 'You scored above 280! With this performance, you can get into any university. Keep practicing to maintain this level!'],
+    good: ['👏 Great Effort! Almost There!', 'Good score! Focus on your weak areas and practice more past questions to push above 280.'],
+    poor: ['💪 Keep Pushing — You CAN Do This!', 'Don\'t give up! Review the explanations, study the workings, and retake the exam. Consistent practice is the secret to 300+!']
+  };
+  const grade = score >= 280 ? 'excellent' : score >= 200 ? 'good' : 'poor';
+  document.getElementById('scoreLabel').textContent = labels[grade][0];
+  document.getElementById('scoreComment').textContent = labels[grade][1];
+
+  document.getElementById('resultStats').innerHTML = `
+    <div class="r-stat"><div class="r-stat-num g">${correct}</div><div class="r-stat-label">Correct Answers</div></div>
+    <div class="r-stat"><div class="r-stat-num r">${wrong}</div><div class="r-stat-label">Wrong Answers</div></div>
+    <div class="r-stat"><div class="r-stat-num b">${unanswered}</div><div class="r-stat-label">Unanswered</div></div>
+    <div class="r-stat"><div class="r-stat-num" style="color:var(--muted)">${total}</div><div class="r-stat-label">Total Questions</div></div>
+    <div class="r-stat"><div class="r-stat-num" style="color:var(--gold)">${Math.round((correct/total)*100)}%</div><div class="r-stat-label">Accuracy</div></div>
+  `;
+
+  showScreen('results');
+}
+
+function reviewWrongAnswers() {
+  const section = document.getElementById('reviewSection');
+  const list = document.getElementById('reviewList');
+  section.style.display = 'block';
+
+  const letters = ['A','B','C','D'];
+  const wrongQs = Object.entries(state.answers)
+    .filter(([,a]) => !a.correct)
+    .map(([idx,a]) => ({q: state.questions[+idx], choice: a.choice, idx: +idx}));
+
+  if (wrongQs.length === 0) {
+    list.innerHTML = '<div class="r-stat" style="text-align:center;padding:30px;"><div style="font-size:40px">🎉</div><div style="font-family:Syne,sans-serif;font-size:18px;font-weight:800;margin-top:10px">Perfect Score! No wrong answers!</div></div>';
+    return;
+  }
+
+  list.innerHTML = wrongQs.map(({q, choice, idx}) => `
+    <div class="review-item r-wrong">
+      <div class="ri-q">${SUBJECTS.find(s=>s.id===q.subject)?.icon} ${SUBJECTS.find(s=>s.id===q.subject)?.name} • JAMB ${q.year}</div>
+      <div class="ri-text">${q.q}</div>
+      <div>
+        <span class="ri-answer wrong-ans">Your answer: ${letters[choice]}. ${q.opts[choice]}</span>
+        <div class="ri-correct">✅ Correct: ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+      </div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">${q.exp}</div>
+      ${q.working ? `<div style="margin-top:10px;background:var(--navy2);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:8px;font-family:Syne,sans-serif;">STEP-BY-STEP:</div>
+        ${q.working.map((s,i)=>`<div style="font-size:12px;color:var(--muted);padding:4px 0 4px 12px;border-left:2px solid var(--accent);margin-bottom:4px"><strong>Step ${i+1}:</strong> ${s}</div>`).join('')}
+      </div>` : ''}
+    </div>`).join('');
+
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goLanding() { showScreen('landing'); }
+function goSetup() { showScreen('setup'); updateStartBtn(); }
+
+// ══════════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+
+
+<!-- ══════════════ CALCULATOR ══════════════ -->
+<div id="calcModal" style="
+  display:none; position:fixed; bottom:70px; right:16px; z-index:9999;
+  background:#1a1f4e; border:1px solid rgba(159,168,218,0.2);
+  border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,0.7);
+  width:224px; overflow:hidden; user-select:none;">
+
+  <!-- Title bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(135deg,#536dfe,#7c4dff);padding:9px 12px;">
+    <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#fff;">🧮 Calculator</span>
+    <button onclick="toggleCalc()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;
+      font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:700;">✕ Cancel</button>
+  </div>
+
+  <!-- Display -->
+  <div style="padding:8px 10px 4px;">
+    <div id="calcExpr" style="min-height:14px;font-size:10px;color:#9fa8da;
+      text-align:right;padding:0 2px;margin-bottom:2px;word-break:break-all;"></div>
+    <div id="calcDisp" style="background:#0d1133;border-radius:10px;padding:10px 12px;
+      font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#e8eaf6;
+      text-align:right;min-height:46px;word-break:break-all;letter-spacing:1px;">0</div>
+  </div>
+
+  <!-- Main Buttons -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 10px 4px;">
+    <button class="cbtn cbtn-fn" onclick="calcFn('AC')">AC</button>
+    <button class="cbtn cbtn-fn" onclick="calcFn('+/-')">+/-</button>
+    <button class="cbtn cbtn-fn" onclick="calcFn('%')">%</button>
+    <button class="cbtn cbtn-op" onclick="calcOp('÷')">÷</button>
+
+    <button class="cbtn" onclick="calcNum('7')">7</button>
+    <button class="cbtn" onclick="calcNum('8')">8</button>
+    <button class="cbtn" onclick="calcNum('9')">9</button>
+    <button class="cbtn cbtn-op" onclick="calcOp('×')">×</button>
+
+    <button class="cbtn" onclick="calcNum('4')">4</button>
+    <button class="cbtn" onclick="calcNum('5')">5</button>
+    <button class="cbtn" onclick="calcNum('6')">6</button>
+    <button class="cbtn cbtn-op" onclick="calcOp('−')">−</button>
+
+    <button class="cbtn" onclick="calcNum('1')">1</button>
+    <button class="cbtn" onclick="calcNum('2')">2</button>
+    <button class="cbtn" onclick="calcNum('3')">3</button>
+    <button class="cbtn cbtn-op" onclick="calcOp('+')">+</button>
+
+    <button class="cbtn" style="grid-column:span 2;" onclick="calcNum('0')">0</button>
+    <button class="cbtn" onclick="calcNum('.')">.</button>
+    <button class="cbtn cbtn-eq" onclick="calcEqual()">=</button>
+  </div>
+
+  <!-- Scientific row -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 10px 10px;">
+    <button class="cbtn cbtn-sci" onclick="calcSci('√')">√</button>
+    <button class="cbtn cbtn-sci" onclick="calcSci('x²')">x²</button>
+    <button class="cbtn cbtn-sci" onclick="calcSci('1/x')">1/x</button>
+    <button class="cbtn cbtn-sci" onclick="calcFn('⌫')">⌫</button>
+  </div>
+</div>
+
+<style>
+.cbtn {
+  background: #252d6b;
+  border: 1px solid rgba(159,168,218,0.12);
+  color: #e8eaf6;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 11px 4px;
+  cursor: pointer;
+  transition: all 0.1s;
+  touch-action: manipulation;
+}
+.cbtn:active { transform: scale(0.92); opacity:0.8; }
+.cbtn-op  { background: #536dfe; color: #fff; }
+.cbtn-eq  { background: linear-gradient(135deg,#00c853,#009624); color:#fff; }
+.cbtn-fn  { background: #1e2455; color: #9fa8da; }
+.cbtn-sci { background: #161b44; color: #9fa8da; font-size:11px; padding:8px 4px; }
+</style>
+
+<script>
+// ── CALCULATOR STATE ──
+const calc = {
+  current: '0',
+  prev: '',
+  op: null,
+  resetNext: false,
+  expr: ''
+};
+
+function toggleCalc() {
+  const m = document.getElementById('calcModal');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+
+function calcUpdate() {
+  document.getElementById('calcDisp').textContent = calc.current;
+  document.getElementById('calcExpr').textContent = calc.expr;
+}
+
+function calcNum(n) {
+  if (calc.resetNext) { calc.current = ''; calc.resetNext = false; }
+  if (n === '.' && calc.current.includes('.')) return;
+  if (calc.current === '0' && n !== '.') calc.current = n;
+  else calc.current += n;
+  if (calc.current.length > 14) calc.current = calc.current.slice(0,14);
+  calcUpdate();
+}
+
+function calcOp(op) {
+  if (calc.op && !calc.resetNext) calcEqual(true);
+  calc.prev = calc.current;
+  calc.op = op;
+  calc.expr = calc.current + ' ' + op;
+  calc.resetNext = true;
+  calcUpdate();
+}
+
+function calcEqual(chain) {
+  if (!calc.op || !calc.prev) return;
+  const a = parseFloat(calc.prev);
+  const b = parseFloat(calc.current);
+  let result;
+  if (calc.op === '+')  result = a + b;
+  if (calc.op === '−')  result = a - b;
+  if (calc.op === '×')  result = a * b;
+  if (calc.op === '÷')  result = b !== 0 ? a / b : 'Error';
+  calc.expr = calc.prev + ' ' + calc.op + ' ' + calc.current + ' =';
+  calc.current = result === 'Error' ? 'Error' : String(parseFloat(result.toFixed(10)));
+  if (!chain) { calc.op = null; calc.prev = ''; }
+  calc.resetNext = true;
+  calcUpdate();
+}
+
+function calcFn(fn) {
+  if (fn === 'AC')  { calc.current='0'; calc.prev=''; calc.op=null; calc.expr=''; calc.resetNext=false; }
+  if (fn === '+/-') { calc.current = String(parseFloat(calc.current) * -1); }
+  if (fn === '%')   { calc.current = String(parseFloat(calc.current) / 100); }
+  if (fn === '⌫')  { calc.current = calc.current.length > 1 ? calc.current.slice(0,-1) : '0'; }
+  calcUpdate();
+}
+
+function calcSci(fn) {
+  const v = parseFloat(calc.current);
+  if (fn === '√')   calc.current = String(Math.sqrt(v));
+  if (fn === 'x²')  calc.current = String(v * v);
+  if (fn === '1/x') calc.current = v !== 0 ? String(1/v) : 'Error';
+  calc.current = String(parseFloat(parseFloat(calc.current).toFixed(10)));
+  calc.resetNext = true;
+  calcUpdate();
+}
+
+// Close calculator when clicking outside
+document.addEventListener('click', e => {
+  const modal = document.getElementById('calcModal');
+  const btn = e.target.closest('[onclick="toggleCalc()"]');
+  if (modal.style.display === 'block' && !modal.contains(e.target) && !btn) {
+    modal.style.display = 'none';
+  }
+});
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('calcModal');
+  if (m.style.display !== 'block') return;
+  if ('0123456789.'.includes(e.key)) calcNum(e.key);
+  if (e.key === '+') calcOp('+');
+  if (e.key === '-') calcOp('−');
+  if (e.key === '*') calcOp('×');
+  if (e.key === '/') { e.preventDefault(); calcOp('÷'); }
+  if (e.key === 'Enter' || e.key === '=') calcEqual();
+  if (e.key === 'Backspace') calcFn('⌫');
+  if (e.key === 'Escape') toggleCalc();
+});
+</script>
+</body>
+</html>
